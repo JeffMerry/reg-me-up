@@ -1,5 +1,13 @@
 # Sprint 3 software test specification
 
+## Final QA continuation — Issue #73, 1Dec2026
+
+Latest local results supersede the earlier execution blocker below: user unit93/93, integration137/137 and browser103/103 PASS. The local HTML report independently confirms103 expected,0 unexpected/flaky/skipped, including F0714, F0812 and the new three-width integrated journey3. The current uncommitted worktree has no immutable tested commit identity; new PR CI, peer review and independent human UAT remain pending. See the [latest QA checkpoint and retained report summary](final-qa-uat.md).
+
+The [current QA/UAT register](final-qa-uat.md) audits existing F05/F06/F07/F08/F09 coverage, inventories F10 screens/states, and maps SRS NFR01–07 without replacing historical results below. `e2e/final-acceptance.spec.ts` adds three320/390/1440 cases: real registration201 → cancellation200 → new registration201 → owner attendance201 → same-ID repeat200 with original ID/time → old cancelled-ID409 → report1 registered/0 cancelled/1 attended and persisted timestamp after reload. It preserves synthetic event/actor/registration/attendance IDs and HTTP statuses as Playwright attachments. A fixture-only time transition opens the event; this does not test an F06 edit or real elapsed time.
+
+The F07 delayed-logout case now waits for a test-only fetch completion signal after the disposed component callback has run. Typecheck (including browser specs), production build and discovery17/17 PASS; browser/API/DB execution is BLOCKED by local TCP `EACCES`, with independent UAT NOT RUN. The current worktree has no commit SHA yet; no new domain RED/GREEN cycle or actual browser PASS is claimed. No contract/AC/business behavior changed in this continuation.
+
 Version0.2,27Nov2026. Owner JeffMerry; reviewer THN4. Refs #44/#45. Tables below retain planned cases; the execution register and [actual F07 evidence](f-07-evidence.md) distinguish performed selections. F08 remains NOT RUN. Contracts [F07](f-07.md)/[F08](f-08.md); [confirmed Q09](README.md).
 
 ## Setup and safeguards

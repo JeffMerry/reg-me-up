@@ -1,5 +1,18 @@
 # Sprint 3 checkpoint Definition of Done
 
+## Final QA continuation — Issue #73
+
+- [x] Source audit identifies actual F07 AC01–08 and existing F05/F06/F09 assertions; old pending lists do not create duplicate work.
+- [x] F10 screen/state inventory, SRS NFR mapping, severity/disposition register and independent UAT template prepared in [QA/UAT](final-qa-uat.md).
+- [x] Three-width integrated lifecycle and F07 delayed-callback follow-up prepared; typecheck includes browser specs, production build and test discovery pass locally.
+- [x] User terminal unit retest passes93/93 in10 files (supplied screenshot17:20:48); resolves the agent-local six socket failures. Exact immutable test SHA is not shown in the screenshot.
+- [x] User local Compose integration passes137/137 in14 files (supplied output17:24:23), including F0720/F089 and existing feature regressions. No immutable tested SHA shown in output.
+- [x] Local browser regression passes103/103 with0 unexpected/flaky/skipped, verified from the HTML report; F0714/F0812/Final journey3 PASS. Representative320/1440 report captures inspected.
+- [ ] Current committed candidate CI passes. Local worktree results do not establish this PR gate.
+- [ ] Rendered F10 desktop/mobile/keyboard/labels/readability review and actual screenshots completed.
+- [ ] Independent non-developer UAT records tester/date/release/expected/actual/findings; accepted fixes have independent retests.
+- [ ] JeffMerry approves implementation, required current CI passes and PR merges into staging. No commit, PR or approval is inferred from the checklists above.
+
 ## Final continuation — Issue #72, 1Dec2026
 
 Historical D2 gates below retain their checkpoint context; they do not establish Final completion. F08 contract0.1 approval is verified from PR #67. Final owner JeffMerry and peer reviewer THN4 follow the [Final plan](../final/plan.md).
