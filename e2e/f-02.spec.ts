@@ -24,7 +24,8 @@ async function openForm(page: Page) {
   await expect(page.getByRole('heading', { name: 'Create event' })).toBeVisible();
 }
 async function fillForm(page: Page, eventTitle = title) {
-  await page.getByLabel('Event name').fill(eventTitle); await page.getByLabel('Start date and time').fill('2026-12-01T09:00'); await page.getByLabel('End date and time').fill('2026-12-01T11:00'); await page.getByLabel('Location').fill('Building A'); await page.getByLabel('Capacity').fill('3');
+  const day = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+  await page.getByLabel('Event name').fill(eventTitle); await page.getByLabel('Start date and time').fill(`${day}T09:00`); await page.getByLabel('End date and time').fill(`${day}T11:00`); await page.getByLabel('Location').fill('Building A'); await page.getByLabel('Capacity').fill('3');
 }
 
 for (const capacity of [1, 30, 60]) {
