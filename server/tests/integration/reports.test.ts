@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
+import { spawn, type ChildProcess } from 'node:child_process';
+import { createServer } from 'node:net';
+import { setTimeout as delay } from 'node:timers/promises';
 import pg from 'pg';
 import argon2 from 'argon2';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -9,7 +12,7 @@ import { createApp } from '../../src/app.js';
 import { verifyTestDatabase } from '../../src/test-db-safety.js';
 
 const owner = randomUUID(), outsider = randomUUID(), instructor = randomUUID();
-const students = Array.from({ length: 23 }, () => randomUUID());
+const students = Array.from({ length: 81 }, () => randomUUID());
 const ids = [owner, outsider, instructor, ...students];
 const password = 'synthetic-f08-only-password', origin = 'http://localhost:5173';
 let prisma: PrismaClient, pool: pg.Pool, server: Server, base: string, safe = false;
@@ -122,5 +125,60 @@ describe('F08 persisted owner report', () => {
     const dto = await (await report(event.id, await login(owner))).json();
     expect(dto.data.summary).toEqual({ registered: 1, cancelled: 0, attended: 1, unit: 'people' }); expect(dto.data.participants[0].checkedInAt).toBe(times[1]);
     expect(await prisma.attendance.count({ where: { registration: { eventId: event.id } } })).toBe(2);
+  });
+  it.each(['cancellation', 'check-in'])('keeps the authorized snapshot during concurrent committed %s', async action => {
+    const event = await fixture(), row = await registration(event.id, students[0]), session = await login(owner);
+    let reached!: () => void, release!: () => void;
+    const ready = new Promise<void>(resolve => { reached = resolve; }), gate = new Promise<void>(resolve => { release = resolve; });
+    // A test-only query extension pauses after a real owner SELECT establishes the
+    // PostgreSQL snapshot. No HTTP test hook or replacement query results exist.
+    const paused = prisma.$extends({ query: { event: { async findFirst({ args, query }) {
+      const result = await query(args);
+      if (args.where?.id === event.id) { reached(); await gate; }
+      return result;
+    } } } });
+    const app = createApp(async () => {}, { config: { nodeEnv: 'test', port: 3000, databaseUrl: process.env.TEST_DATABASE_URL!, sessionSecret: 'synthetic-f08-session-secret-123456', appOrigin: origin }, pool, prisma: paused as unknown as PrismaClient }).listen(0, '127.0.0.1');
+    await new Promise<void>(resolve => app.once('listening', resolve));
+    const address = app.address(); if (!address || typeof address === 'string') throw new Error('Missing port');
+    const pending = fetch(`http://127.0.0.1:${address.port}/api/organizer/events/${event.id}/report`, { headers: { Cookie: session.cookie } });
+    try {
+      await Promise.race([ready, delay(3000).then(() => { throw new Error('Owner SELECT never reached'); })]);
+      if (action === 'cancellation') {
+        await prisma.$transaction(async tx => {
+          await tx.registration.update({ where: { id: row.id }, data: { status: 'CANCELLED', cancelledAt: new Date() } });
+          await tx.registration.create({ data: { eventId: event.id, participantId: students[1], status: 'ACTIVE' } });
+        });
+      } else expect((await request(`/api/organizer/events/${event.id}/registrations/${row.id}/check-in`, session, 'POST', {})).status).toBe(201);
+      release();
+      const old = await (await pending).json();
+      expect(old.data.summary).toEqual({ registered: 1, cancelled: 0, attended: 0, unit: 'people' }); expect(old.meta.total).toBe(1);
+      expect(old.data.participants.map((p: any) => [p.participantId, p.currentStatus])).toEqual([[students[0], 'ACTIVE']]);
+      const fresh = await (await report(event.id, session)).json();
+      expect(fresh.data.summary).toEqual({ registered: 1, cancelled: action === 'cancellation' ? 1 : 0, attended: action === 'check-in' ? 1 : 0, unit: 'people' }); expect(fresh.meta.total).toBe(action === 'cancellation' ? 2 : 1);
+      if (action === 'check-in') expect(fresh.data.participants[0].checkedInAt).not.toBeNull();
+    } finally { release(); await pending; await new Promise<void>(resolve => app.close(() => resolve())); }
+  });
+  it('retrieves the saved report from a new OS process without reseeding', async () => {
+    const event = await fixture(); await registration(event.id, students[0]);
+    const expected = await (await report(event.id, await login(owner))).json();
+    const probe = createServer(); await new Promise<void>(resolve => probe.listen(0, '127.0.0.1', resolve));
+    const address = probe.address(); if (!address || typeof address === 'string') throw new Error('Missing port');
+    await new Promise<void>(resolve => probe.close(() => resolve()));
+    let child: ChildProcess | undefined;
+    const previous = base;
+    try {
+      child = spawn(process.execPath, ['--import', 'tsx', 'src/index.ts'], { cwd: process.cwd(), env: { ...process.env, NODE_ENV: 'test', PORT: String(address.port), DATABASE_URL: process.env.TEST_DATABASE_URL!, APP_ORIGIN: origin, SESSION_SECRET: 'synthetic-f08-child-secret-12345678' }, stdio: 'ignore' });
+      base = `http://127.0.0.1:${address.port}`;
+      let ready = false;
+      for (let i = 0; i < 100 && !ready; i++) { if (child.exitCode !== null) throw new Error('Child exited'); try { ready = (await fetch(base + '/api/ready')).ok; } catch { /* starting */ } if (!ready) await delay(100); }
+      expect(ready).toBe(true);
+      expect(await (await report(event.id, await login(owner))).json()).toEqual(expected);
+    } finally { base = previous; if (child && child.exitCode === null) { child.kill(); await new Promise<void>(resolve => child!.once('exit', () => resolve())); } }
+  }, 15000);
+  it('does not truncate a legacy event roster at the new-publication capacity limit', async () => {
+    const event = await fixture(100);
+    await prisma.registration.createMany({ data: students.map(participantId => ({ eventId: event.id, participantId, status: 'ACTIVE' })) });
+    const response = await report(event.id, await login(owner), '?pageSize=100'); expect(response.status).toBe(200);
+    const dto = await response.json(); expect(dto.meta.total).toBe(81); expect(dto.data.summary.registered).toBe(81); expect(dto.data.participants).toHaveLength(81);
   });
 });

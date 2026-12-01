@@ -4,7 +4,7 @@ import type { Identity } from './auth.js';
 import { validatePagination } from './events-validation.js';
 import { validateRegistrationId } from './registrations-validation.js';
 
-type Person = { participantId: string; displayName: string; currentStatus: string; attended: boolean; checkedInAt: string | null };
+type Person = { participantId: string; displayName: string; currentStatus: 'ACTIVE' | 'CANCELLED'; attended: boolean; checkedInAt: string | null };
 type Snapshot = { summary: { registered: number; cancelled: number; attended: number; unit: 'people' }; participants: Person[]; total: number };
 
 export function reportHandler(prisma: PrismaClient): RequestHandler {
@@ -16,6 +16,8 @@ export function reportHandler(prisma: PrismaClient): RequestHandler {
       const result = await prisma.$transaction(async tx => {
         const event = await tx.event.findFirst({ where: { id, organizerId: identity.id }, select: { id: true, title: true, startsAt: true, endsAt: true } });
         if (!event) return null;
+        // Aggregate histories before pagination: neither cancelled rows nor
+        // historical attendance may multiply a person in the report.
         const [snapshot] = await tx.$queryRaw<Snapshot[]>`
           WITH people AS (
             SELECT r.participant_id, u.display_name,
@@ -24,7 +26,7 @@ export function reportHandler(prisma: PrismaClient): RequestHandler {
             FROM registrations r JOIN users u ON u.id = r.participant_id
             LEFT JOIN attendance a ON a.registration_id = r.id
             WHERE r.event_id = ${id}::uuid
-            GROUP BY r.id, r.participant_id, u.display_name
+            GROUP BY r.participant_id, u.display_name
           ), page_rows AS (
             SELECT * FROM people ORDER BY display_name, participant_id
             LIMIT ${page.pageSize} OFFSET ${page.skip}
