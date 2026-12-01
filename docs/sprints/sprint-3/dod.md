@@ -8,8 +8,10 @@
 - [x] User terminal unit retest passes93/93 in10 files (supplied screenshot17:20:48); resolves the agent-local six socket failures. Exact immutable test SHA is not shown in the screenshot.
 - [x] User local Compose integration passes137/137 in14 files (supplied output17:24:23), including F0720/F089 and existing feature regressions. No immutable tested SHA shown in output.
 - [x] Local browser regression passes103/103 with0 unexpected/flaky/skipped, verified from the HTML report; F0714/F0812/Final journey3 PASS. Representative320/1440 report captures inspected.
-- [ ] Current committed candidate CI passes. Local worktree results do not establish this PR gate.
-- [ ] Rendered F10 desktop/mobile/keyboard/labels/readability review and actual screenshots completed.
+- [x] Reviewed QA candidate `cb53461` passes [CI50](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344), including Docker build; JeffMerry approves starting the F10 plan implementation in PR78. This checkpoint predates the UI changes.
+- [x] F10 UI-01/UI-02 implemented locally; production-bundle browser selections pass9/9, including My Registrations cards/ticket and Organizer Event Registrations table styling, with synthetic screenshots and keyboard/menu/dialog checks recorded in [QA/UAT](final-qa-uat.md).
+- [ ] Full database-backed browser regression and CI on the subsequent F10 commit pass. Agent Docker pipe access is denied; user terminal or CI rerun required.
+- [ ] JeffMerry/user reviews rendered F10 implementation; independent accessibility review remains separate from automated checks.
 - [ ] Independent non-developer UAT records tester/date/release/expected/actual/findings; accepted fixes have independent retests.
 - [ ] JeffMerry approves implementation, required current CI passes and PR merges into staging. No commit, PR or approval is inferred from the checklists above.
 

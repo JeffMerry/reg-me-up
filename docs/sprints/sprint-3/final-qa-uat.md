@@ -9,8 +9,8 @@ Version 0.1 — 1 December 2026. Owner THN4; peer reviewer JeffMerry. This recor
 | Issue | [#73 Final QA: F07, F10 and integrated acceptance/UAT](https://github.com/JeffMerry/reg-me-up/issues/73) |
 | Integration branch | `sprint/03-staging` |
 | Working branch | `test/final-qa-f07-f10` |
-| Starting candidate observed | `8cf5322` — merge of PR #77 (F08 report) into staging; all current edits are an uncommitted worktree based on this SHA |
-| Current work | Uncommitted working tree; no commit or PR created |
+| Starting candidate observed | Historical starting point: `8cf5322` — merge of PR #77 (F08 report) into staging |
+| Current work | [PR #78](https://github.com/JeffMerry/reg-me-up/pull/78), working branch `test/final-qa-f07-f10`; reviewed committed candidate `cb53461ae695fabf7741e93b752902d6ed6edc18`. F10 UI changes described below are subsequent uncommitted work on that candidate. |
 | F07 source of truth | [F07 contract](f-07.md) and [F07 execution evidence](f-07-evidence.md) |
 | F08 source of truth | [F08 contract](f-08.md) and [F08 execution evidence](f-08-evidence.md) |
 | F10 source of truth | [Refinement plan](../f-10-ui-refinement.md), UI specification and this integrated review |
@@ -19,7 +19,21 @@ The integrated browser test uses generated synthetic Organizer/Participant accou
 
 ## Change prepared
 
-F-10 remains in progress. The [UI refinement backlog](../f-10-ui-refinement.md#ui-refinement-backlog--1-december-2026) now includes My Events column/status fixes and a Manage dropdown (UI-01), plus My Registrations card hierarchy, badges and action styling (UI-02). Both are PLANNED from user screenshots, with implementation and visual review pending. The passing checks below describe the earlier UI; repeat relevant checks and capture new screenshots after these changes.
+F-10 UI-01/UI-02 are implemented locally following [JeffMerry's plan review](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6130947218). My Events keeps the desktop table/mobile cards, plain status text and a Manage control for the existing five action destinations. My Registrations uses its original white-card layout at all sizes, with a ticket graphic on the right. The separate Organizer Event Registrations table now matches the My Events table header and row treatment. Earlier results below are retained as historical checkpoints.
+
+### Reviewed committed candidate — before F10 implementation
+
+[CI run #50](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344) for `cb53461ae695fabf7741e93b752902d6ed6edc18` completed SUCCESS. The connector independently confirms successful unit, PostgreSQL integration, typecheck/build, browser and Docker build steps in [job 142615784896](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344/job/142615784896). Reviewer recorded unit93/93, integration137/137, browser103/103. This result covers the committed QA candidate before the UI changes, not the new implementation. It supersedes the earlier current-CI-pending statements for that candidate only.
+
+### F10 implementation verification — local working tree
+
+- Client/server build and typecheck PASS. Dedicated production-bundle browser selections in `e2e/f-10.spec.ts`: PASS9/9 on the local UI working tree. They cover320/390/1440px, long content, My Registrations cards with a right-side ticket, Organizer Event Registrations table header colors and mobile cards, Closed/Full/Seats available, registration status text, unchanged five action URLs, keyboard opening/Arrow/Home/End/Tab, Escape focus restoration, outside-click dismissal, last-row viewport bounds, registration dialog opening/closing and focus, and empty/error/retry states. Full browser discovery:111 tests in12 files (discovery only).
+- UI-only browser fixtures mock API responses and serve the built React/CSS assets through Playwright routing. They verify presentation and interactions, not persisted database behavior or independent UAT. Run `npm run build --workspace client` then `npx playwright test --config playwright.ui.config.ts` without a database or local HTTP server. The default full browser suite also discovers these cases.
+- F04/F07/F08/F09 browser entry tests now open Manage before their existing action. Their database-backed regression assertions are retained.
+- Full local browser regression attempt is BLOCKED: Docker Desktop Linux engine named-pipe access was denied from the agent environment before database setup. Run `npm run test:e2e:local` in the user's terminal; do not report the old103/103 result as verification of the new UI.
+- Real Chromium renders using synthetic UI fixtures: [My Events320](../../evidence/final-qa/f10-my-events-320.png), [390](../../evidence/final-qa/f10-my-events-390.png), [1440](../../evidence/final-qa/f10-my-events-1440.png); [My Registrations320](../../evidence/final-qa/f10-my-registrations-320.png), [390](../../evidence/final-qa/f10-my-registrations-390.png), [1440](../../evidence/final-qa/f10-my-registrations-1440.png). Open-menu captures: [320](../../evidence/final-qa/f10-actions-320.png), [390](../../evidence/final-qa/f10-actions-390.png), [1440](../../evidence/final-qa/f10-actions-1440.png).
+- [Organizer Event Registrations table capture](../../evidence/final-qa/f10-organizer-registrations-1440.png) confirms the dark gray header, white text, light row separators, and mobile list rendering using mocked UI data.
+- Implementation review, new committed-head CI and independent UAT remain pending. The plan review authorizes implementation, not merge or closure of Issue #73.
 
 - Added `e2e/final-acceptance.spec.ts` for the complete cross-feature lifecycle. It creates only per-test rows and removes those rows in foreign-key order after verifying the guarded database.
 - Added a shared `:focus-visible` outline to `client/src/styles.css` (3px, theme primary color, 3px offset, white on the dark header), and disabled skeleton pulse animation when reduced motion is requested.

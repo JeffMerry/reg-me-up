@@ -53,3 +53,7 @@ Before mutation implementation, preserve executable test and domain RED (eligibl
 | Existing F01–F09 regression | Existing suites plus new attendance selection | `0faf42a` runtime | Unit/integration/typecheck/build; full Playwright deferred to PR CI | Local93 unit/128 integration; typecheck/build PASS;14 selected new browser PASS. Exact complete committed-head regression awaits CI |
 
 Candidate checks must include publish1/60/61 and legacy>60; register/cancel/deadline/capacity; Instructor assignment/access/scheduling; check-in lifecycle. The baseline CI93/94/62 belongs to F09's tested head, not to new attendance code. [DoD](dod.md) and #45 require exact release identity and post-deploy verification separately.
+
+## F10 implementation checkpoint — 1 December 2026
+
+PR78 plan review at `cb53461` allows implementation; [CI50](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344) passed before the new UI. UI-01/UI-02 are now implemented in the local worktree. `e2e/f-10.spec.ts` passes9/9 using production React/CSS and mocked API fixtures at320/390/1440px, including Organizer Event Registrations table header styling; typecheck/build pass. F04/F07/F08/F09 browser navigation now opens Manage before selecting the existing action. Full browser discovery finds111 tests in12 files. Database-backed rerun is blocked by agent access to the Docker Desktop pipe; current UI CI and implementation review remain pending. See [QA/UAT](final-qa-uat.md) for provenance and captures. Earlier historical results are preserved.
