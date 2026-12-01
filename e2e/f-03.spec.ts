@@ -50,6 +50,27 @@ test('Participant registers, sees the server reference and opens own registratio
   await expect(page.getByRole('link', { name: 'Empty workshop' })).toBeFocused();
 });
 
+test('delayed detail refresh preserves keyboard focus within the open dialog', async ({ page }) => {
+  await login(page);
+  await page.goto('/events/30000000-0000-4000-8000-000000000001');
+  const created = page.waitForResponse(r => r.url().includes('/api/events/30000000-0000-4000-8000-000000000001/registrations') && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Register', exact: true }).click();
+  createdRegistrationId = (await (await created).json()).data.id;
+  await page.goto('/my-registrations');
+  let release!: () => void, reached!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; }), ready = new Promise<void>(resolve => { reached = resolve; });
+  await page.route(`**/api/me/registrations/${createdRegistrationId}`, async route => { const response = await route.fetch(); reached(); await gate; await route.fulfill({ response }); });
+  try {
+    await page.locator('li').filter({ hasText: 'Empty workshop' }).getByRole('link', { name: 'View registration' }).click();
+    await ready;
+    const dialog = page.getByRole('dialog', { name: 'Registration details' });
+    await expect(dialog.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
+    await page.keyboard.press('Shift+Tab'); await expect(dialog.getByRole('link', { name: 'View event' })).toBeFocused();
+    release(); await expect(dialog.getByText('Registration status checked.', { exact: true })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'View event' })).toBeFocused();
+  } finally { release(); }
+});
+
 test('full event disables registration and the own list separates empty from error', async ({ page }) => {
   await login(page, 'p3@example.test');
   await page.goto('/events/30000000-0000-4000-8000-000000000003');

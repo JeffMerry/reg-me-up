@@ -61,7 +61,8 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
     syncDetail(); window.addEventListener('popstate', syncDetail);
     return () => { window.removeEventListener('popstate', syncDetail); activeIdRef.current = null; };
   }, []);
-  useLayoutEffect(() => { if (selected) closeRef.current?.focus(); else document.getElementById(triggerIdRef.current)?.focus(); }, [selected]);
+  // Fresh detail reads must not steal focus from a user already navigating the dialog.
+  useLayoutEffect(() => { if (selected) closeRef.current?.focus(); else document.getElementById(triggerIdRef.current)?.focus(); }, [selected?.id]);
   useLayoutEffect(() => {
     if (confirming) keepRef.current?.focus();
     else if (wasConfirming.current) (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : closeRef.current)?.focus();
