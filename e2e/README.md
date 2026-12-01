@@ -52,3 +52,8 @@ npx playwright test e2e/f-09.spec.ts
 The five cases cover owner assignment/replacement/removal and persisted history, Instructor teaching-list/detail privacy, keyboard focus, and horizontal overflow at 320/390/1440px. A Playwright report does not replace API/DB race tests or teammate review.
 
 Run `npx playwright test e2e/f-04.spec.ts` with `NODE_ENV=test`, `E2E_APP_DATABASE_URL`, `TEST_DATABASE_URL`, and `DATABASE_URL` set to the test URL. The suite checks the Organizer's My Events link, owner-only registration details, empty/error states, wrong-role and non-owner denial, and a mobile layout. It creates uniquely identified synthetic users and test rows after verifying the test database marker, then removes them. It uses a fixed test-only password and does not require `SEED_PASSWORD` or seed accounts.
+
+## F10 UI selections
+
+Build the client, then run `npx playwright test --config playwright.ui.config.ts`.
+These tests render production React/CSS in Chromium and mock API data; they require no database or HTTP server. They also run in the default browser suite after the CI build. Responsive synthetic captures are written to `docs/evidence/final-qa/f10-*.png`. Database-backed behavior remains covered by F04–F09 and integrated acceptance; run `npm run test:e2e:local` for that regression after changing owner navigation.

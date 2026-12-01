@@ -82,7 +82,8 @@ test('owner assigns, replaces and removes an Instructor from the persisted event
   await login(page, `${organizerId}@f09.test`);
   await expect(page).toHaveURL('/organizer/events');
   const row = page.getByRole('row').filter({ hasText: 'Instructor workshop' });
-  await row.getByRole('link', { name: 'Manage Instructor', exact: true }).click();
+  await row.getByRole('button', { name: 'Manage Instructor workshop', exact: true }).click();
+  await page.getByRole('link', { name: 'Manage Instructor', exact: true }).click();
   await expect(page).toHaveURL(`/organizer/events/${eventId}/instructor`);
   await expect(page.getByRole('heading', { name: 'Manage Instructor' })).toBeVisible();
   await expect(page.getByText('Current Instructor: None assigned', { exact: true })).toBeVisible();

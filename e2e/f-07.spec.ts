@@ -44,7 +44,7 @@ async function submit(page: Page) { page.once('dialog', dialog => dialog.accept(
 async function savedCount() { return (await database(db => db.query('SELECT count(*)::int AS n FROM attendance WHERE registration_id=$1::uuid', [registrationId]))).rows[0].n as number; }
 
 test('owner navigation, confirmation cancellation, persisted success and reload preserve attendance', async ({ page }) => {
-  await login(page); await page.getByRole('link', { name: 'Check-in', exact: true }).filter({ visible: true }).click();
+  await login(page); await page.getByRole('button', { name: /^Manage / }).filter({ visible: true }).click(); await page.getByRole('link', { name: 'Check-in', exact: true }).filter({ visible: true }).click();
   await expect(checkButton(page)).toBeEnabled();
   page.once('dialog', dialog => dialog.dismiss()); await checkButton(page).click(); expect(await savedCount()).toBe(0); await expect(checkButton(page)).toBeFocused();
   await submit(page); await expect(page.getByText('Active registrations: 1 · Checked in: 1', { exact: true })).toBeVisible();
