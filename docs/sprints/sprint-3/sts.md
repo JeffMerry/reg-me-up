@@ -41,7 +41,7 @@ Before mutation implementation, preserve executable test and domain RED (eligibl
 | Scope | Actual executable file/name | Source/test commit | Command | Result |
 |---|---|---|---|---|
 | S3-T07-01–08 selected automated assertions | `check-ins.test.ts`20; `attendance-migration.test.ts`1; `e2e/f-07.spec.ts`14 | RED `643dac5`; GREEN `0faf42a` | Focused integration; full integration; unit/typecheck/build; selected Playwright |20 API/1 migration/14 browser PASS locally; full128 integration/93 unit. Exact per-AC scope and remaining human/cloud checks in [evidence](f-07-evidence.md); feature CI/review pending |
-| S3-T08-01–06 | TBD after implementation | TBD | TBD | NOT RUN |
+| S3-T08-01–06 | `reports.test.ts`9; `e2e/f-08.spec.ts`12 | RED `06fc198`; GREEN `27e10b9` | Focused integration, regression, unit/typecheck/build, Playwright | Local9 API/12 browser PASS; exact selections, regression versions and remaining human/cloud checks in [F08 evidence](f-08-evidence.md) |
 | Existing F01–F09 regression | Existing suites plus new attendance selection | `0faf42a` runtime | Unit/integration/typecheck/build; full Playwright deferred to PR CI | Local93 unit/128 integration; typecheck/build PASS;14 selected new browser PASS. Exact complete committed-head regression awaits CI |
 
 Candidate checks must include publish1/60/61 and legacy>60; register/cancel/deadline/capacity; Instructor assignment/access/scheduling; check-in lifecycle. The baseline CI93/94/62 belongs to F09's tested head, not to new attendance code. [DoD](dod.md) and #45 require exact release identity and post-deploy verification separately.

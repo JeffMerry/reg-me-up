@@ -1,0 +1,23 @@
+[WebServer] (node:22092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] RegMeUp server listening on 43170
+[WebServer] (node:31468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 
+[WebServer] > @regmeup/client@0.1.0 dev
+[WebServer] > vite --host 127.0.0.1 --port 43171 --strictPort
+[WebServer] 
+[WebServer] (node:48172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 
+[WebServer]   VITE v8.3.6  ready in 567 ms
+[WebServer] 
+[WebServer]   ➜  Local:   http://127.0.0.1:43171/
+
+Running 1 test using 1 worker
+
+(node:44372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\f-03.spec.ts:53:1 › delayed detail refresh preserves keyboard focus within the open dialog (2.7s)
+
+  1 passed (8.8s)

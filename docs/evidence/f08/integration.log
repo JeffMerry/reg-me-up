@@ -1,0 +1,17 @@
+
+> test:integration
+> npm run test:integration --workspace server
+
+
+> @regmeup/server@0.1.0 test:integration
+> vitest run tests/integration --no-file-parallelism
+
+
+ RUN  v5.1.0 C:/Users/Kittithat/reg-me-up/server
+
+
+ Test Files  14 passed (14)
+      Tests  135 passed (135)
+   Start at  16:19:13
+   Duration  56.61s (tests 92%, import 7%)
+
