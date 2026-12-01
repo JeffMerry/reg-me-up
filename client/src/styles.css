@@ -10,3 +10,14 @@
 
 body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
 main { overflow-wrap: anywhere; }
+
+:where(a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+header :focus-visible { outline-color: white; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
+}
