@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version / date | 0.5 / 2026-12-01 |
-| State | UI-01 and UI-02 implemented locally after plan review; UI-07 table styling aligned; full regression, implementation review and independent UAT pending |
+| Version / date | 0.6 / 2026-12-02 |
+| State | UI-01 and UI-02 implemented; Organizer Event Registrations table styling aligned; current PR CI passes; final implementation review and independent UAT pending |
 | Scope | Final visual and interaction refinement across the implemented product UI |
 | Dependencies | F-01–F-09 integrated; functional defects and required behavior are already resolved under their owning features |
 | Issue / owner / reviewer | [GitHub Issue #73](https://github.com/JeffMerry/reg-me-up/issues/73); owner THN4; peer reviewer JeffMerry |
@@ -37,7 +37,7 @@ Suggested sequence:
 
 ## Final continuation — Issue #73
 
-The [QA/UAT register](sprint-3/final-qa-uat.md) inventories implemented screens and records verification provenance. Shared focus-visible outlines and reduced-motion support are prepared. Initial local checks passed: unit93/93, integration137/137, browser103/103, plus typecheck/build. Those results precede the visual work below. F-10 remains in progress; the complete UI finishing pass and independent human review are pending.
+The [QA/UAT register](sprint-3/final-qa-uat.md) inventories implemented screens and records verification provenance. Shared focus-visible outlines and reduced-motion support are implemented. The current committed PR candidate passes [CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit93/93, integration137/137, browser112/112, typecheck/build and Docker build. Initial local checks listed below precede the visual work and remain historical. F-10 remains in progress pending final implementation review, remaining UI feedback, and independent human UAT.
 
 ## UI refinement backlog — 1 December 2026
 
@@ -106,3 +106,4 @@ F-10 covers presentation consistency, spacing and typography, responsive composi
 | 0.3 | 2026-12-01 | Added My Events table/actions and My Registrations card refinement backlog from user screenshots; defined visual direction, implementation order and review steps; updated initial automated checkpoint | UI-01/UI-02 planned; implementation and visual review pending |
 | 0.4 | 2026-12-01 | Implemented UI-01/UI-02 after PR78 plan review; added production-bundle browser selections and responsive captures; corrected QA candidate/CI identity | Local browser results in QA register; full DB-backed rerun blocked by agent Docker permission; implementation review pending |
 | 0.5 | 2026-12-01 | Restored My Registrations to cards with a right-side ticket mark; aligned the separate Organizer Event Registrations table with the My Events table header and row styling | Typecheck/build and F10 browser selections PASS; implementation review pending |
+| 0.6 | 2026-12-02 | Recorded implementation commits and current PR CI results; distinguished historical local runs from current candidate evidence | CI51 PASS; final implementation review and independent UAT pending |

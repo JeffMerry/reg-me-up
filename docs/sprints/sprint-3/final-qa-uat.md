@@ -1,6 +1,6 @@
 # Final integrated QA and UAT — Issue #73
 
-Version 0.1 — 1 December 2026. Owner THN4; peer reviewer JeffMerry. This record separates local developer checks, automated candidate verification, and independent user acceptance. A result from a historical feature checkpoint is not automatically a result for the current integrated candidate.
+Version 0.2 — 2 December 2026. Owner THN4; peer reviewer JeffMerry. This record separates historical local checks, current committed-candidate CI, and independent user acceptance. A result from a historical feature checkpoint is not automatically a result for the current integrated candidate.
 
 ## Candidate and scope
 
@@ -10,30 +10,34 @@ Version 0.1 — 1 December 2026. Owner THN4; peer reviewer JeffMerry. This recor
 | Integration branch | `sprint/03-staging` |
 | Working branch | `test/final-qa-f07-f10` |
 | Starting candidate observed | Historical starting point: `8cf5322` — merge of PR #77 (F08 report) into staging |
-| Current work | [PR #78](https://github.com/JeffMerry/reg-me-up/pull/78), working branch `test/final-qa-f07-f10`; reviewed committed candidate `cb53461ae695fabf7741e93b752902d6ed6edc18`. F10 UI changes described below are subsequent uncommitted work on that candidate. |
+| Current work | [PR #78](https://github.com/JeffMerry/reg-me-up/pull/78), working branch `test/final-qa-f07-f10`; current committed candidate `3037c87389de74a5258cd7ef26f458c38e49e253`. The three implementation, test, and evidence commits are included in this candidate. |
 | F07 source of truth | [F07 contract](f-07.md) and [F07 execution evidence](f-07-evidence.md) |
 | F08 source of truth | [F08 contract](f-08.md) and [F08 execution evidence](f-08-evidence.md) |
 | F10 source of truth | [Refinement plan](../f-10-ui-refinement.md), UI specification and this integrated review |
 
 The integrated browser test uses generated synthetic Organizer/Participant accounts, a capacity-one event and a database guard that verifies distinct app/test databases plus the `regmeup_test_guard` marker before fixture writes. At 320/390/1440px it checks `register → cancel → re-register → check-in → report`, verifies the replacement registration ID and persisted actor/attendance linkage, and confirms the report counts one current attendee as one person. Duplicate POST must return the original attendance ID/time with HTTP200; the old CANCELLED registration returns409 without attendance. Reload verifies the saved timestamp. Each case attaches synthetic IDs, HTTP statuses and attendance to the Playwright report. Moving the isolated event's start into the current window is an explicit fixture transition, not evidence of elapsed real time or an F06 edit.
 
-## Change prepared
+## Implemented changes
 
-F-10 UI-01/UI-02 are implemented locally following [JeffMerry's plan review](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6130947218). My Events keeps the desktop table/mobile cards, plain status text and a Manage control for the existing five action destinations. My Registrations uses its original white-card layout at all sizes, with a ticket graphic on the right. The separate Organizer Event Registrations table now matches the My Events table header and row treatment. Earlier results below are retained as historical checkpoints.
+F-10 UI-01/UI-02 are implemented in the current candidate following [JeffMerry's plan review](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6130947218). My Events keeps the desktop table/mobile cards, plain status text and a Manage control for the existing five action destinations. My Registrations uses its original white-card layout at all sizes, with a ticket graphic on the right. The separate Organizer Event Registrations table now matches the My Events table header and row treatment. Earlier results below are retained as historical checkpoints.
 
-### Reviewed committed candidate — before F10 implementation
+### Historical CI checkpoint — before F10 implementation
 
 [CI run #50](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344) for `cb53461ae695fabf7741e93b752902d6ed6edc18` completed SUCCESS. The connector independently confirms successful unit, PostgreSQL integration, typecheck/build, browser and Docker build steps in [job 142615784896](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344/job/142615784896). Reviewer recorded unit93/93, integration137/137, browser103/103. This result covers the committed QA candidate before the UI changes, not the new implementation. It supersedes the earlier current-CI-pending statements for that candidate only.
 
-### F10 implementation verification — local working tree
+### Current committed candidate — CI verification
 
-- Client/server build and typecheck PASS. Dedicated production-bundle browser selections in `e2e/f-10.spec.ts`: PASS9/9 on the local UI working tree. They cover320/390/1440px, long content, My Registrations cards with a right-side ticket, Organizer Event Registrations table header colors and mobile cards, Closed/Full/Seats available, registration status text, unchanged five action URLs, keyboard opening/Arrow/Home/End/Tab, Escape focus restoration, outside-click dismissal, last-row viewport bounds, registration dialog opening/closing and focus, and empty/error/retry states. Full browser discovery:111 tests in12 files (discovery only).
+[CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638) for `3037c87389de74a5258cd7ef26f458c38e49e253` completed SUCCESS. JeffMerry's review records unit93/93, integration137/137, browser112/112, typecheck/build and Docker build as passing. This is the current PR candidate and supersedes the earlier pending-CI statements below. Independent human UAT has not been performed and remains NOT RUN.
+
+### F10 implementation verification — local focused checks
+
+- Client/server build and typecheck PASS. Dedicated production-bundle browser selections in `e2e/f-10.spec.ts`: PASS9/9 on the local UI working tree. They cover320/390/1440px, long content, My Registrations cards with a right-side ticket, Organizer Event Registrations table header colors and mobile cards, Closed/Full/Seats available, registration status text, unchanged five action URLs, keyboard opening/Arrow/Home/End/Tab, Escape focus restoration, outside-click dismissal, last-row viewport bounds, registration dialog opening/closing and focus, and empty/error/retry states. Historical local browser discovery found111 tests in12 files; current CI run #51 executes and passes112 browser tests.
 - UI-only browser fixtures mock API responses and serve the built React/CSS assets through Playwright routing. They verify presentation and interactions, not persisted database behavior or independent UAT. Run `npm run build --workspace client` then `npx playwright test --config playwright.ui.config.ts` without a database or local HTTP server. The default full browser suite also discovers these cases.
 - F04/F07/F08/F09 browser entry tests now open Manage before their existing action. Their database-backed regression assertions are retained.
-- Full local browser regression attempt is BLOCKED: Docker Desktop Linux engine named-pipe access was denied from the agent environment before database setup. Run `npm run test:e2e:local` in the user's terminal; do not report the old103/103 result as verification of the new UI.
+- The agent environment could not start a local Docker-backed browser regression because access to the Docker Desktop Linux engine pipe was denied before database setup. The current candidate's full browser suite is verified by CI run #51 above; the local limitation is retained as environment history, not as a current CI blocker.
 - Real Chromium renders using synthetic UI fixtures: [My Events320](../../evidence/final-qa/f10-my-events-320.png), [390](../../evidence/final-qa/f10-my-events-390.png), [1440](../../evidence/final-qa/f10-my-events-1440.png); [My Registrations320](../../evidence/final-qa/f10-my-registrations-320.png), [390](../../evidence/final-qa/f10-my-registrations-390.png), [1440](../../evidence/final-qa/f10-my-registrations-1440.png). Open-menu captures: [320](../../evidence/final-qa/f10-actions-320.png), [390](../../evidence/final-qa/f10-actions-390.png), [1440](../../evidence/final-qa/f10-actions-1440.png).
 - [Organizer Event Registrations table capture](../../evidence/final-qa/f10-organizer-registrations-1440.png) confirms the dark gray header, white text, light row separators, and mobile list rendering using mocked UI data.
-- Implementation review, new committed-head CI and independent UAT remain pending. The plan review authorizes implementation, not merge or closure of Issue #73.
+- Final implementation review and independent UAT remain pending. The plan review authorized implementation; JeffMerry's latest review requests these documentation corrections before a final implementation review. CI passing does not approve merge or close Issue #73.
 
 - Added `e2e/final-acceptance.spec.ts` for the complete cross-feature lifecycle. It creates only per-test rows and removes those rows in foreign-key order after verifying the guarded database.
 - Added a shared `:focus-visible` outline to `client/src/styles.css` (3px, theme primary color, 3px offset, white on the dark header), and disabled skeleton pulse animation when reduced motion is requested.
@@ -45,27 +49,27 @@ F-10 UI-01/UI-02 are implemented locally following [JeffMerry's plan review](htt
 
 | Check | Exact command / candidate | Outcome |
 |---|---|---|
-| Client/server typecheck | `npm run typecheck` on the current uncommitted worktree based on `8cf5322` | PASS |
-| Production build | `npm run build` on the current uncommitted worktree based on `8cf5322` | PASS |
-| Unit suite | `npm run test:unit` repeated on the final current worktree; original output in [unit.log](../../evidence/final-qa/unit.log) | 87/93 passed; 6 tests failed while connecting to loopback because the execution environment returned `EACCES` for local HTTP sockets. Health (2), frontend-serving (1), auth-guards (3). The same error occurs in a minimal `node:net` server/client probe with no project code. Assertions were not removed or skipped. |
-| User terminal unit retest | User-supplied terminal screenshot of `npm run test:unit`, Vitest5.1.0, start17:20:48, duration4.67s | PASS —93/93 tests in10/10 files, including all6 previously blocked cases. Screenshot supplied in this conversation; no raw terminal log or immutable tested SHA is displayed. Workspace HEAD observed after receipt is `8cf53222d6a5fccec9476894f1d86209ba87eef4` plus uncommitted changes; do not infer that the screenshot proves a committed release or CI result. |
+| Client/server typecheck | `npm run typecheck` on the historical pre-F10 worktree based on `8cf5322` | PASS; current committed candidate also passes CI run #51 |
+| Production build | `npm run build` on the historical pre-F10 worktree based on `8cf5322` | PASS; current committed candidate also passes CI run #51 |
+| Unit suite | Historical `npm run test:unit` attempt on the pre-F10 local worktree; original output in [unit.log](../../evidence/final-qa/unit.log) | 87/93 passed; 6 tests failed while connecting to loopback because the execution environment returned `EACCES` for local HTTP sockets. Health (2), frontend-serving (1), auth-guards (3). The same error occurs in a minimal `node:net` server/client probe with no project code. Assertions were not removed or skipped. |
+| User terminal unit retest | Historical user-supplied terminal screenshot of `npm run test:unit`, Vitest5.1.0, start17:20:48, duration4.67s | PASS —93/93 tests in10/10 files, including all6 previously blocked cases. Screenshot supplied in this conversation; no raw terminal log or immutable tested SHA is displayed. Workspace HEAD observed after receipt was `8cf53222d6a5fccec9476894f1d86209ba87eef4` plus then-uncommitted changes; do not infer that the screenshot proves a committed release or CI result. |
 | User terminal integration attempt | Supplied output of `npm run test:integration`, start17:21:59, duration8.49s | SETUP FAILED —14 suites failed,137 cases skipped.13 suites explicitly reject missing app/test URLs; attendance-migration attempted default pg authentication and returned a missing-password SASL error. No feature test passed or failed its behavioral assertion in this attempt. |
-| Full integration suite — user terminal | Supplied output of `npm run test:integration:local`, start17:24:23, duration64.69s | PASS —137/137 tests in14/14 files, including F0720, F089, F0513, F0617, F0911 and Sprint2 acceptance13. Compose healthy;6 migrations present with none pending; synthetic fixtures and guard present. No immutable tested SHA appears in output; this is the user's local worktree result, not current PR CI. Agent-local preflight remains blocked by `EACCES`. |
-| Playwright / integrated acceptance — user terminal | User reports all passing; independently parsed local HTML report | PASS —103/103 expected,0 unexpected/flaky/skipped in11 files. Start1Dec2026 17:27:51.449 Asia/Bangkok (10:27:51.449UTC), duration164179.305ms. F0714/14, F0812/12, Final journey3/3. No run errors; `.last-run.json` passed with empty failedTests. [Retained summary](../../evidence/final-qa/browser-summary.json). No immutable tested SHA embedded; this is a local worktree result, not PR CI. |
+| Full integration suite — user terminal | Historical supplied output of `npm run test:integration:local`, start17:24:23, duration64.69s | PASS —137/137 tests in14/14 files, including F0720, F089, F0513, F0617, F0911 and Sprint2 acceptance13. Compose healthy;6 migrations present with none pending; synthetic fixtures and guard present. No immutable tested SHA appears in output; the result is a historical local worktree run, not current PR CI. |
+| Playwright / integrated acceptance — user terminal | Historical user report and independently parsed local HTML report | PASS —103/103 expected,0 unexpected/flaky/skipped in11 files. Start1Dec2026 17:27:51.449 Asia/Bangkok (10:27:51.449UTC), duration164179.305ms. F0714/14, F0812/12, Final journey3/3. No run errors; `.last-run.json` passed with empty failedTests. [Retained summary](../../evidence/final-qa/browser-summary.json). No immutable tested SHA embedded; this is a historical local worktree result, not PR CI. |
 | Playwright test discovery | `npx playwright test e2e/f-07.spec.ts e2e/final-acceptance.spec.ts --list --reporter=list` | PASS — 14 F07 plus 3 integrated cases discovered. This checks loading only. |
 | Full browser discovery | `npx playwright test --list --reporter=list` | PASS —103 cases in11 files load successfully. No actual browser execution implied. |
 | F07 historical selected checks | See `f-07-evidence.md` | Prior local feature results are tied to their recorded source identity and do not establish current-candidate integrated acceptance. |
 | F08 historical selected checks | See `f-08-evidence.md` | Prior local feature results are tied to their recorded source identity and do not establish current-candidate integrated acceptance. |
 
-Current automated selections are green: user unit93/93, integration137/137 and browser103/103; agent typecheck/build PASS. Prior setup failures remain historical below. Automated integrated acceptance on the uncommitted worktree does not establish committed-head CI, cloud verification or independent human UAT.
+Current committed candidate `3037c87` passes [CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit93/93, integration137/137, browser112/112, typecheck/build and Docker build. Local focused F10 browser checks pass9/9 and local typecheck/build pass. Earlier terminal results below remain historical checkpoints with their provenance and are not substituted for this CI result. Independent human UAT and cloud durability verification remain outstanding.
 
-### Latest browser verification checkpoint
+### Historical local browser checkpoint — before F10 implementation
 
 The generated HTML report's embedded `report.json` was decoded to verify the totals above. Final journey3/3 PASS at320/390/1440px: duplicate POST200 preserves attendance ID/time, cancelled old-ID409, DB actor/registration linkage, report1 registered/0 cancelled/1 attended and matching saved time after reload. F07's amended delayed-logout callback case passes within14/14.
 
 Curated captures from this run: [320px](../../evidence/final-qa/final-report-320.png), [390px](../../evidence/final-qa/final-report-390.png), [1440px](../../evidence/final-qa/final-report-1440.png). Agent visual inspection of320px/1440px found readable stacked/desktop summaries, visible controls and participant/time content without clipping in these views. This is representative visual review, not independent human keyboard or screen-reader UAT.
 
-This checkpoint supersedes the pre-execution pending statuses in the audit, NFR mapping and matrix below for their automated selections. Current F05 is13 API/10 browser; F06 is17 API/10 browser; F09 is11 API/2 migration/5 browser, plus Sprint2 acceptance13 API/11 browser. Human review, cloud durability and new PR CI remain pending.
+This historical local checkpoint records the pre-F10 browser run. The current integrated candidate's automated results are established by CI run #51; independent human review/UAT and cloud durability remain separate gates.
 
 ### Unit failure diagnosis and actual previous CI
 
@@ -75,7 +79,7 @@ The user's subsequent terminal screenshot shows93/93 unit tests passing, includi
 
 The following user integration attempt confirms the process did not receive its required database variables. The existing `scripts/test-integration-local.ps1` already prepares the local Compose test database, seed and guard; it is now exposed as `npm run test:integration:local` for Windows. Plain `test:integration` remains the prepared-environment/CI command. Attendance-migration now rejects missing URLs before creating a pg client, matching the other suites and preventing the misleading default-credential SASL error. The live-identity/marker guard is unchanged; no `.env` fallback or test skip was added.
 
-GitHub confirms [workflow46616548381](https://github.com/JeffMerry/reg-me-up/actions/runs/46616548381), PR77 head `f9627bc11cf5e288ae0b974b9a3f25edf9928931`, completed SUCCESS. Its `test-and-docker` job142535025353 explicitly reports Unit tests, PostgreSQL integration tests, Typecheck and build, Browser tests and Docker build as SUCCESS. This is evidence for the pre-change F08 candidate only. The current uncommitted changes require their own CI run. There is no demonstrated failing unit assertion to fix in application code; weakening or skipping socket-based tests would hide the environment problem.
+GitHub confirms [workflow46616548381](https://github.com/JeffMerry/reg-me-up/actions/runs/46616548381), PR77 head `f9627bc11cf5e288ae0b974b9a3f25edf9928931`, completed SUCCESS. Its `test-and-docker` job142535025353 explicitly reports Unit tests, PostgreSQL integration tests, Typecheck and build, Browser tests and Docker build as SUCCESS. This is evidence for the pre-change F08 candidate only. At that checkpoint, later changes still required their own CI; the current candidate's result is recorded above. There is no demonstrated failing unit assertion to fix in application code; weakening or skipping socket-based tests would hide the environment problem.
 
 To complete execution outside this restricted tool environment, use the pinned toolchain and the README's distinct disposable app/test databases and marker. Run `npm run test:unit`, `npm run test:integration`, `npm run typecheck`, `npm run build`, then the documented Playwright environment and `npx playwright test`. Preserve the tested SHA/worktree changes and actual outcomes. Existing CI already provisions distinct databases, installs the guard, seeds synthetic accounts, runs every suite and includes `sprint/03-staging` PRs; no bypass was added.
 
@@ -121,13 +125,13 @@ Source inspection finds the shared orange/neutral palette, rounded white panels,
 
 | SRS target | Measurable assertion / source | Current candidate disposition |
 |---|---|---|
-| NFR01 access | Every tested anonymous/wrong-role/wrong-owner protected operation denies without private fields; feature API matrices including F07/F08/F09 | Existing tests identified; local TCP blocker prevents current execution |
-| NFR02 persistence | Same registration/attendance IDs and status after app process restart without reseed | Existing process tests; new integrated reload checks; cloud durability #75 pending |
-| NFR03 race integrity | Two last-seat contenders yield one success; same-pair count1; cancellation/capacity updates preserve counts | Existing `events.test.ts`, `cancellation.test.ts`, `event-management.test.ts` actual PostgreSQL lock tests retained |
-| NFR04 credentials/session | Password hashes, no plaintext in captured responses/logs, logout replay denied, exact eight-hour expiry | `auth.test.ts`; current execution pending |
-| NFR05 reproducibility | README setup, migrations/seed/build/tests with synthetic data; Docker/CI | Current build/typecheck PASS, previous PR77 CI SUCCESS; current candidate CI pending; host version mismatch disclosed |
-| NFR06 usability | Required screen states; keyboard/modal/focus; no page overflow at1440/390/320 | Inventory and feature tests identified, three-width integrated assertions prepared; rendered/manual verification pending |
-| NFR07 Instructor | Assignment retrieval after restart and denial for anonymous/wrong-role/unassigned without private data | `instructor.test.ts`, `sprint2-acceptance.test.ts`; current execution pending |
+| NFR01 access | Every tested anonymous/wrong-role/wrong-owner protected operation denies without private fields; feature API matrices including F07/F08/F09 | Automated candidate checks pass in CI run #51; independent UAT remains separate |
+| NFR02 persistence | Same registration/attendance IDs and status after app process restart without reseed | Automated process/reload checks pass in CI run #51; cloud durability #75 remains pending |
+| NFR03 race integrity | Two last-seat contenders yield one success; same-pair count1; cancellation/capacity updates preserve counts | PostgreSQL lock tests pass in CI run #51 |
+| NFR04 credentials/session | Password hashes, no plaintext in captured responses/logs, logout replay denied, exact eight-hour expiry | `auth.test.ts` passes in CI run #51 |
+| NFR05 reproducibility | README setup, migrations/seed/build/tests with synthetic data; Docker/CI | Current candidate CI run #51 passes unit, integration, browser, typecheck/build and Docker build; local host version difference remains disclosed for historical local runs |
+| NFR06 usability | Required screen states; keyboard/modal/focus; no page overflow at1440/390/320 | Automated keyboard/responsive checks and rendered screenshots pass in the current candidate; independent keyboard/screen-reader UAT remains pending |
+| NFR07 Instructor | Assignment retrieval after restart and denial for anonymous/wrong-role/unassigned without private data | `instructor.test.ts`, `sprint2-acceptance.test.ts` and browser checks pass in CI run #51 |
 
 The SRS defines no agreed latency/load SLA. No performance number or coverage percentage is invented for this issue.
 
@@ -135,15 +139,15 @@ The SRS defines no agreed latency/load SLA. No performance number or coverage pe
 
 | Area | Evidence required on the reviewed candidate | Status |
 |---|---|---|
-| F07 AC01–08 | Focused API/DB, migration and browser assertions mapped to `f-07-evidence.md`; verify current PR/CI identity | Historical feature evidence exists; current integrated retest pending |
-| F08 AC01–06 | Distinct-person counts, transaction snapshot, access/DTO, pagination and browser results from `f-08-evidence.md`; verify current PR/CI identity | Historical feature evidence exists; current integrated retest pending |
-| Core cross-feature flow | `npx playwright test e2e/final-acceptance.spec.ts` with documented guarded DB configuration | Prepared; NOT RUN |
-| F05 cancellation cutoff and seat return | Existing `server/tests/integration/cancellation.test.ts` and `e2e/f-05.spec.ts`; re-run on the candidate, including cancellation then new registration ID | Candidate retest pending |
-| F06 deadline/capacity/version/no-write | Existing `server/tests/integration/event-management.test.ts`, owner-edit browser cases and registration regression | Candidate retest pending |
-| F09 assignment/history/schedule/access | Existing F09 API/migration/browser cases; re-run relevant checks on the candidate | Candidate retest pending |
-| F10 consistency and accessibility | Screen inventory against UI spec; shared type, spacing, color, feedback, responsive, labels and keyboard-focus review; inspect actual screenshots at 320/390/1440 | Focus-visible improvement prepared; full visual/manual review pending |
-| Regression F01–F09 | `npm run test:unit`, `npm run test:integration`, `npx playwright test` and candidate CI | Incomplete; unit attempt had environment-blocked failures; DB/browser suites not run here |
-| NFR targets | Compare actual SRS NFR measures and access checks to their existing targets; attach measured output | Candidate evidence pending; no new threshold invented |
+| F07 AC01–08 | Focused API/DB, migration and browser assertions mapped to `f-07-evidence.md`; current PR/CI identity | Current candidate checks pass in CI run #51; independent UAT remains pending |
+| F08 AC01–06 | Distinct-person counts, transaction snapshot, access/DTO, pagination and browser results from `f-08-evidence.md`; current PR/CI identity | Current candidate checks pass in CI run #51; independent UAT remains pending |
+| Core cross-feature flow | `npx playwright test e2e/final-acceptance.spec.ts` with documented guarded DB configuration | Browser CI passes as part of run #51; independent scenario execution remains pending |
+| F05 cancellation cutoff and seat return | Existing `server/tests/integration/cancellation.test.ts` and `e2e/f-05.spec.ts`; cancellation then new registration ID | Current candidate checks pass in CI run #51 |
+| F06 deadline/capacity/version/no-write | Existing `server/tests/integration/event-management.test.ts`, owner-edit browser cases and registration regression | Current candidate checks pass in CI run #51 |
+| F09 assignment/history/schedule/access | Existing F09 API/migration/browser cases on current candidate | Current candidate checks pass in CI run #51 |
+| F10 consistency and accessibility | Screen inventory against UI spec; shared type, spacing, color, feedback, responsive, labels and keyboard-focus review; inspect actual screenshots at 320/390/1440 | Automated checks/screenshots pass in CI/local focused runs; final peer review and independent keyboard/screen-reader UAT remain pending |
+| Regression F01–F09 | `npm run test:unit`, `npm run test:integration`, `npx playwright test` and candidate CI | Current candidate CI run #51 passes unit93/93, integration137/137 and browser112/112; typecheck/build/Docker build pass |
+| NFR targets | Compare actual SRS NFR measures and access checks to their existing targets; attach measured output | Existing defined assertions are exercised by CI run #51; no new threshold invented |
 
 ## Independent UAT record
 
@@ -175,26 +179,19 @@ An actual tester independent of the developers must execute the cases against th
 
 | ID / severity | Finding / impact | Disposition | Fix / retest |
 |---|---|---|---|
-| QA-73-01 / minor usability | Shared CSS lacked an explicit keyboard focus indicator and reduced-motion override for skeletons. | F10 fix prepared; keyboard focus assertions pass at three widths. Peer/independent acceptance pending. | Typecheck/build and full browser PASS; representative report captures inspected. Fix uncommitted at preparation; independent retest pending. |
+| QA-73-01 / minor usability | Shared CSS lacked an explicit keyboard focus indicator and reduced-motion override for skeletons. | Fix committed in current candidate; CI and keyboard/responsive assertions pass. Final peer review and independent acceptance pending. | Current CI run #51 passes; screenshots retained. Independent retest remains pending. |
 | QA-73-02 / acceptance gate | Independent physical keyboard/screen-reader/UAT not performed. | Open gate; no product severity assigned before an actual finding. | Independent tester/date/candidate/results required; no fix SHA applicable yet. |
-| QA-73-03 / environment blocker | Agent sockets return `EACCES`; user's terminal passes93 unit/137 integration/103 browser. | Local execution resolved through user terminal. Agent network restriction remains; new PR CI pending. | Unit screenshot17:20:48; integration output17:24:23; parsed browser report17:27:51.449. No unit logic fix needed. |
-| QA-73-04 / test robustness | F07 late-logout test waited two animation frames without explicitly synchronizing completion of the delayed fetch callback. | Historical PR69 follow-up prepared; peer review pending. | Amended test PASS in F0714/14 within the full103-case run. Uncommitted fix, independent acceptance pending. |
+| QA-73-03 / environment blocker | Agent environment denied Docker pipe access during local database-backed rerun. | Local limitation documented; current committed candidate verified by CI run #51. | CI run #51 passes; no product or test assertion was weakened. |
+| QA-73-04 / test robustness | F07 late-logout test waited two animation frames without explicitly synchronizing completion of the delayed fetch callback. | Synchronization fix committed in current candidate and covered by CI; independent acceptance remains separate. | CI run #51 browser suite passes112/112, including F07; independent acceptance pending. |
 
 Close Issue #73 only after the integrated candidate has actual AC/STS results, critical accepted fixes have independent retests, JeffMerry has reviewed/approved the implementation, required CI passes, and remaining blockers are listed. This file is not a peer review, staging merge, cloud deployment or UAT receipt.
 
-## Atomic commit preparation snapshot
+## Commit history and evidence provenance
 
-At preparation no commits had been made. The user subsequently authorized splitting the work into commits. The final sequence is:
+The work was committed atomically on the existing Issue #73 branch and is included in current candidate `3037c87389de74a5258cd7ef26f458c38e49e253`:
 
-1. `fix(f10): unify keyboard focus and respect reduced motion` — `client/src/styles.css`.
-2. `test(f07): synchronize delayed logout response verification` — `e2e/f-07.spec.ts`.
-3. `test(final): cover persisted lifecycle across mobile and desktop` — `e2e/final-acceptance.spec.ts`.
-4. `chore(qa): typecheck browser specs in required checks` — only the typecheck hunk in `package.json`, plus `e2e/tsconfig.json`.
-5. `fix(tests): prepare guarded local integration and browser runs` — npm helper aliases, PowerShell helper, missing-URL guard, root README and E2E README.
-6. `docs(qa): record acceptance audit and local verification evidence` — QA/UAT register, F10 plan, STS, DoD, original unit failure log, browser summary and three curated screenshots.
+1. `087a645` — `feat(f10): refine organizer and registration UI`.
+2. `cb4b0be` — `test(final): cover UI and acceptance flows`.
+3. `3037c87` — `docs(qa): record final acceptance evidence`.
 
-The package typecheck change and local-helper aliases are staged separately to retain the independent tooling changes. The agent's first `git add` failed because it could not create `.git/index.lock` (Permission denied); no commit was created by that attempt. A temporary local execution script with branch/index/content checks prepares this exact sequence for the user's normal terminal. Actual SHAs must be taken from successful `git log` output, not inferred from this plan.
-
-After the successful137-case integration run, the same helper gained optional `-Suite browser`, exposed as `npm run test:e2e:local`. Its default integration behavior is retained. Browser mode points the API at the guarded test DB, keeps the distinct app URL for verification, supplies a temporary session secret and restores all modified environment values on exit. PowerShell syntax and the subsequent103-case browser run PASS.
-
-The user's browser run regenerated the HTML report, artifact folders and some feature screenshots. Preserve these for review; avoid staging the entire generated tree blindly. The concise run summary and three curated screenshots are retained in `docs/evidence/final-qa/` for the evidence commit. Continue in the same Issue #73 PR; use Refs until independent acceptance/review/CI gates are met.
+Older terminal logs and the 103-case browser report above are retained as historical local checkpoints; they have no immutable tested SHA in their original output. The current PR CI result is recorded separately as run #51. Only the curated screenshots in `docs/evidence/final-qa/` and selected F07/F09 evidence are report artifacts; generated Playwright artifact/report directories are not part of the curated evidence set. Continue in the same Issue #73 PR; independent acceptance/review/merge gates remain open.
