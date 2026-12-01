@@ -109,6 +109,8 @@ npm run test:unit
 
 ## Integration tests
 
+For local Windows verification, start Docker Desktop and run `npm run test:integration:local` from the repository root. This invokes the existing preparation helper described below. The plain `npm run test:integration` is for an already prepared environment (including CI): Vitest does not automatically load `server/.env`, and the suite also needs the password used for its synthetic seed. Missing database variables fail setup before test cases run; they are not passing/skipped acceptance results. The helper prepares the Compose test database without deleting the volume; it does not load arbitrary runtime database credentials from `.env`.
+
 On Windows with Docker Desktop running, use `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-integration-local.ps1` from the repository root to start the local Compose PostgreSQL service, generate Prisma, migrate/seed `regmeup_test`, install its guard and run the integration suite. This helper reads the published port from the running Compose PostgreSQL service, uses the local Compose credentials, restores the calling environment values, and stops on preparation errors. It preserves the Docker volume. For custom PostgreSQL installations, use the explicit setup below instead.
 
 Compose creates two separate databases on the same server endpoint: `DATABASE_URL` for the application and `TEST_DATABASE_URL` for testing. The guard reads the effective database and server identity from both connections rather than comparing URL strings alone. It rejects different endpoints or cases where it cannot verify that the databases are separate.

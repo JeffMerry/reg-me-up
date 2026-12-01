@@ -1,5 +1,13 @@
 # F-01 browser tests
 
+## Final integrated QA — Issue #73
+
+On Windows with Docker Desktop running, first install the managed browser with `npx playwright install chromium`, then run `npm run test:e2e:local` from the root. This reuses the local Compose preparation helper, reads its actual published PostgreSQL port, prepares the test DB and guard, and supplies app/test URLs plus a temporary synthetic session secret to the complete browser suite (including F07/F08 and the new Final journey). Environment values are restored on exit. It retains the volume and does not change CI setup. Close other processes on43170/43171 before starting. A Playwright browser installation is needed once per installed Playwright version.
+
+With the same guarded database environment documented below, run `npx playwright test e2e/final-acceptance.spec.ts e2e/f-07.spec.ts`. The three new integrated cases exercise registration, cancellation, re-registration, owner check-in and the distinct-person report at320/390/1440px; repeat check-in must return the original attendance ID/time, and the cancelled old registration must remain ineligible. IDs/statuses are attached to the Playwright report. The fixture explicitly moves its isolated event into the check-in window after registration; there is no production clock endpoint or claim of real elapsed time. Synthetic UUID accounts and scoped cleanup require no seeded account password for these two files. Existing regression suites still require their documented seed setup.
+
+`npm run typecheck` now checks browser specs/config too. `--list --reporter=list` checks discovery without rewriting the HTML evidence report and does not run browser assertions. Developer automation does not replace independent UAT; current results and the local TCP blocker are recorded in [Final QA/UAT](../docs/sprints/sprint-3/final-qa-uat.md).
+
 ## F-05 cancellation
 
 After applying all migrations and seeding the guarded test database, use the same environment below and run `npx playwright test e2e/f-05.spec.ts` (or `npx playwright test` for regression). Verify PostgreSQL connection time zone is UTC. F-05 uses seeded P1/O1 and `SEED_PASSWORD`, creates unique event/registration fixtures, then removes only its own rows. It covers persisted cancellation/re-registration, confirmation keyboard/focus at 320/390/1440px, pending and denied requests, lost-response reconciliation including cached-detail reopening, session expiry, started-event rejection, and paginated ACTIVE lookup. Full backend boundary/race/restart checks live in `server/tests/integration/cancellation.test.ts`.
