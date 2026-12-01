@@ -100,11 +100,25 @@ for (const status of [401, 403, 404]) test(`mutation ${status} clears private ro
   await expect(page.getByText('Check-in Student', { exact: true })).toHaveCount(0); await expect(page.getByText('Attendance workshop', { exact: true })).toHaveCount(0);
 });
 test('late mutation response after logout cannot redirect the disposed check-in page', async ({ page }) => {
+  // Signal in a later task after fetch settles, so the component's await continuation
+  // has had a chance to run. Network response arrival alone does not prove that.
+  await page.addInitScript(() => {
+    const original = window.fetch.bind(window);
+    window.fetch = async (...args: Parameters<typeof fetch>) => {
+      const response = await original(...args);
+      if (response.url.endsWith('/check-in')) window.setTimeout(() => {
+        document.documentElement.dataset.qaCheckInSettled = 'true';
+      }, 0);
+      return response;
+    };
+  });
   await open(page); let release!: () => void; const gate = new Promise<void>(resolve => { release = resolve; }); let sent = false;
   await page.route(writeRoute(), async route => { sent = true; await gate; await route.continue(); });
   const response = page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/check-in'));
   try { await submit(page); await expect.poll(() => sent).toBe(true); await page.getByRole('button', { name: 'Log out', exact: true }).click(); await expect(page).toHaveURL('/events'); } finally { release(); }
-  expect((await response).status()).toBe(401); await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))); await expect(page).toHaveURL('/events'); expect(await savedCount()).toBe(0);
+  expect((await response).status()).toBe(401);
+  await expect(page.locator('html')).toHaveAttribute('data-qa-check-in-settled', 'true');
+  await expect(page).toHaveURL('/events'); expect(await savedCount()).toBe(0);
 });
 for (const width of [320, 390, 1440]) test(`keyboard confirmation and check-in layout at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 }); await open(page);
