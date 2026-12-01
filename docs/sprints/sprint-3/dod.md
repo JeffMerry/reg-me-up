@@ -1,5 +1,16 @@
 # Sprint 3 checkpoint Definition of Done
 
+## Final continuation — Issue #72, 1Dec2026
+
+Historical D2 gates below retain their checkpoint context; they do not establish Final completion. F08 contract0.1 approval is verified from PR #67. Final owner JeffMerry and peer reviewer THN4 follow the [Final plan](../final/plan.md).
+
+- [ ] THN4 reviews the F08 version0.2 response/display clarifications before their implementation.
+- [ ] Actual domain RED/GREEN, API/DB privacy/snapshot/pagination/process checks and UI/browser results map to S3-F08-AC01–06 and tested commits.
+- [ ] THN4 reviews implementation; required CI passes and feature PR merges to sprint/03-staging.
+- [ ] Independent acceptance and remaining feature/UI checks are recorded in #73; final deployed durability in #75; report/video/submission in #74.
+
+## Historical D2 checkpoint
+
 27Nov2026. Owner JeffMerry; different teammate reviewer THN4. Refs #44/#45. Completed local gates refer to [F07 execution evidence](f-07-evidence.md); review/release gates remain explicit.
 
 - [x] Q09 window/eligibility/no-undo and unique-people/current-status policy confirmed by user in chat27Nov2026; definitions/examples recorded before implementation.

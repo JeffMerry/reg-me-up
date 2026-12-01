@@ -23,6 +23,8 @@ Default E1 owned O1: startsAt2030-01-15T02:00:00Z, endsAt03:00Z, capacity3, P1 A
 
 ## F08 cases
 
+Final #72 preparation, 1Dec2026: contract0.1 was reviewed in #67; the response clarification in F08 version0.2 is pending THN4 review. No F08 test has executed. Add exact API allowlist assertions for top-level `data/meta`, `data.event/summary/participants`, participant row keys and `meta.page/pageSize/total`. Test a positive page beyond the final page: empty `participants`, unchanged full-event summary and distinct-person total. Add a contradictory legacy multiple-attendance fixture only after the proposed earliest-time display rule is reviewed; preserve its source rows and distinguish the invariant defect from normal valid-lifecycle assertions.
+
 | ID / AC | Level | Steps / inputs | Expected assertions |
 |---|---|---|---|
 | S3-T08-01 / AC01 | Unit/API+DB | Empty event and confirmed three-person example; add saved attendance |0/0/0 or2/1/1 exactly; units people; attended subset of current registered for valid lifecycle |
