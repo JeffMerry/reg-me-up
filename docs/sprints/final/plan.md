@@ -4,9 +4,9 @@
 
 | Issue | Owner | Different teammate reviewer | Planned branch / PR |
 |---|---|---|---|
-| [#72 F08 report](https://github.com/JeffMerry/reg-me-up/issues/72) | JeffMerry | THN4 | f-08-report → sprint/03-staging |
-| [#73 F07 gaps, F10, QA/UAT](https://github.com/JeffMerry/reg-me-up/issues/73) | THN4 | JeffMerry | final-qa-f07-f10 → sprint/03-staging |
-| [#74 documents/demo/submission](https://github.com/JeffMerry/reg-me-up/issues/74) | JeffMerry | THN4 | final-docs → sprint/03-staging |
+| [#72 F08 report](https://github.com/JeffMerry/reg-me-up/issues/72) | JeffMerry | THN4 | feature/f-08-report → sprint/03-staging |
+| [#73 F07 gaps, F10, QA/UAT](https://github.com/JeffMerry/reg-me-up/issues/73) | THN4 | JeffMerry | test/final-qa-f07-f10 → sprint/03-staging |
+| [#74 documents/demo/submission](https://github.com/JeffMerry/reg-me-up/issues/74) | JeffMerry | THN4 | docs/final-docs → sprint/03-staging |
 | [#75 release/durable data](https://github.com/JeffMerry/reg-me-up/issues/75) | THN4 | JeffMerry | sprint/03-staging → main |
 
 Integration starts from released main c5a6b1dc72f5e83de6ea1437f6fe94c6705ac0fa. Preserve the D2 identity and historical authorship. Four main PRs are a planning target; necessary fix or post-release documentation PRs must not be hidden to meet a numerical limit. No self-approval.
