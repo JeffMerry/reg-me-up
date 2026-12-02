@@ -22,7 +22,7 @@ The [existing QA UAT scenarios](../sprint-3/final-qa-uat.md#uat-scenario-checkli
 
 | Field | Actual value |
 |---|---|
-| Reviewed staging candidate / document PR | Starting staging `7d735ec`; #74 docs PR identity filled after creation; final release staging SHA PENDING |
+| Reviewed staging candidate / document PR | Starting staging `7d735ec`; document [PR79](https://github.com/JeffMerry/reg-me-up/pull/79) (`docs/final-docs` to `sprint/03-staging`), THN4 review pending; final release staging SHA PENDING |
 | Release PR / author / independent peer approval | PENDING #75 |
 | Immutable submitted main SHA / tag | PENDING; no tag created by this task |
 | Final CI run/job / tested SHA / counts / failures/skips | PENDING for release; prior C78 is in [verification](verification.md) |

@@ -6,7 +6,7 @@ Updated2 December 2026, Asia/Bangkok. Target submission:13 December 2026,23:59. 
 
 - #72 F08: PR77 approved by THN4 and merged into staging as8cf5322.
 - #73 QA/F10: PR78 approved by JeffMerry on ead682c and merged as7d735ec. CI46893793650 passes93 unit/137 integration/112 browser plus build/Docker. Issue73 is closed, but independent UAT remains outstanding in the [handoff](handoff.md).
-- #74: JeffMerry prepares this document candidate on `docs/final-docs` from7d735ec. THN4 review, final PDF/video/submission remain pending.
+- #74: JeffMerry prepares [document PR79](https://github.com/JeffMerry/reg-me-up/pull/79) on `docs/final-docs` from7d735ec. THN4 review, final PDF/video/submission remain pending.
 - #75: THN4 owns final main/release/deploy/durability, with JeffMerry review. No Final deployment is inferred from feature merges.
 
 | Issue | Owner | Different teammate reviewer | Planned branch / PR |
