@@ -49,7 +49,10 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
       if (!alive.current || activeIdRef.current !== id || sequence !== readSequence.current) return;
       setSelected(result); setUncertain(false); setConfirming(false); setClosed(false);
       setMessage(result.status === 'CANCELLED' ? 'Registration cancelled.' : 'Registration status checked.');
-      setRetry(value => value + 1);
+      // Keep the list mounted while refreshing a detail view. Refetching the
+      // list here briefly replaces its cards with a loading state, which can
+      // remove the dialog's focus-return target before the dialog is closed.
+      setRows(current => current.map(row => row.id === result.id ? result : row));
     } catch {
       if (alive.current && activeIdRef.current === id && sequence === readSequence.current) setDetailError('Unable to load registration. Please try again.');
     } finally { if (alive.current && activeIdRef.current === id && sequence === readSequence.current) setChecking(false); }
