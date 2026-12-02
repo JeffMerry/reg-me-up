@@ -1,5 +1,13 @@
 # F-01 browser tests
 
+## Final integrated QA — Issue #73
+
+On Windows with Docker Desktop running, first install the managed browser with `npx playwright install chromium`, then run `npm run test:e2e:local` from the root. This reuses the local Compose preparation helper, reads its actual published PostgreSQL port, prepares the test DB and guard, and supplies app/test URLs plus a temporary synthetic session secret to the complete browser suite (including F07/F08 and the new Final journey). Environment values are restored on exit. It retains the volume and does not change CI setup. Close other processes on43170/43171 before starting. A Playwright browser installation is needed once per installed Playwright version.
+
+With the same guarded database environment documented below, run `npx playwright test e2e/final-acceptance.spec.ts e2e/f-07.spec.ts`. The three new integrated cases exercise registration, cancellation, re-registration, owner check-in and the distinct-person report at320/390/1440px; repeat check-in must return the original attendance ID/time, and the cancelled old registration must remain ineligible. IDs/statuses are attached to the Playwright report. The fixture explicitly moves its isolated event into the check-in window after registration; there is no production clock endpoint or claim of real elapsed time. Synthetic UUID accounts and scoped cleanup require no seeded account password for these two files. Existing regression suites still require their documented seed setup.
+
+`npm run typecheck` now checks browser specs/config too. `--list --reporter=list` checks discovery without rewriting the HTML evidence report and does not run browser assertions. Developer automation does not replace independent UAT; current results and the local TCP blocker are recorded in [Final QA/UAT](../docs/sprints/sprint-3/final-qa-uat.md).
+
 ## F-05 cancellation
 
 After applying all migrations and seeding the guarded test database, use the same environment below and run `npx playwright test e2e/f-05.spec.ts` (or `npx playwright test` for regression). Verify PostgreSQL connection time zone is UTC. F-05 uses seeded P1/O1 and `SEED_PASSWORD`, creates unique event/registration fixtures, then removes only its own rows. It covers persisted cancellation/re-registration, confirmation keyboard/focus at 320/390/1440px, pending and denied requests, lost-response reconciliation including cached-detail reopening, session expiry, started-event rejection, and paginated ACTIVE lookup. Full backend boundary/race/restart checks live in `server/tests/integration/cancellation.test.ts`.
@@ -44,3 +52,8 @@ npx playwright test e2e/f-09.spec.ts
 The five cases cover owner assignment/replacement/removal and persisted history, Instructor teaching-list/detail privacy, keyboard focus, and horizontal overflow at 320/390/1440px. A Playwright report does not replace API/DB race tests or teammate review.
 
 Run `npx playwright test e2e/f-04.spec.ts` with `NODE_ENV=test`, `E2E_APP_DATABASE_URL`, `TEST_DATABASE_URL`, and `DATABASE_URL` set to the test URL. The suite checks the Organizer's My Events link, owner-only registration details, empty/error states, wrong-role and non-owner denial, and a mobile layout. It creates uniquely identified synthetic users and test rows after verifying the test database marker, then removes them. It uses a fixed test-only password and does not require `SEED_PASSWORD` or seed accounts.
+
+## F10 UI selections
+
+Build the client, then run `npx playwright test --config playwright.ui.config.ts`.
+These tests render production React/CSS in Chromium and mock API data; they require no database or HTTP server. They also run in the default browser suite after the CI build. Responsive synthetic captures are written to `docs/evidence/final-qa/f10-*.png`. Database-backed behavior remains covered by F04–F09 and integrated acceptance; run `npm run test:e2e:local` for that regression after changing owner navigation.

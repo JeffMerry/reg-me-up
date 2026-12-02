@@ -4,8 +4,10 @@ type EventData = { id: string; title: string; startsAt: string; endsAt: string; 
 type RegistrationOwn = { id: string; status: 'ACTIVE' | 'CANCELLED'; registeredAt: string; cancelledAt: string | null; participant: { displayName: string }; event: EventData };
 const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const dateRange = (event: EventData) => `${dateFormat.format(new Date(event.startsAt))} – ${dateFormat.format(new Date(event.endsAt))} (Thailand time, UTC+7)`;
+const triggerIdFor = (id: string) => `registration-trigger-${id}`;
 const button = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-700 px-4 py-2 font-semibold text-white hover:bg-orange-800 disabled:opacity-50';
 const link = 'font-semibold text-orange-800 underline';
+function TicketMark() { return <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-2xl text-orange-800">🎟</span>; }
 
 export function MyRegistrations({ expireSession }: { expireSession: (returnTo: string) => void }) {
   const [page, setPage] = useState(1), [retry, setRetry] = useState(0);
@@ -47,7 +49,10 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
       if (!alive.current || activeIdRef.current !== id || sequence !== readSequence.current) return;
       setSelected(result); setUncertain(false); setConfirming(false); setClosed(false);
       setMessage(result.status === 'CANCELLED' ? 'Registration cancelled.' : 'Registration status checked.');
-      setRetry(value => value + 1);
+      // Keep the list mounted while refreshing a detail view. Refetching the
+      // list here briefly replaces its cards with a loading state, which can
+      // remove the dialog's focus-return target before the dialog is closed.
+      setRows(current => current.map(row => row.id === result.id ? result : row));
     } catch {
       if (alive.current && activeIdRef.current === id && sequence === readSequence.current) setDetailError('Unable to load registration. Please try again.');
     } finally { if (alive.current && activeIdRef.current === id && sequence === readSequence.current) setChecking(false); }
@@ -56,12 +61,13 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
     function syncDetail() {
       const id = new URLSearchParams(location.search).get('registrationId');
       activeIdRef.current = id; setSelected(null); setConfirming(false); setMessage(''); setDetailError('');
-      if (id) { triggerIdRef.current = `registration-trigger-${id}`; void readDetail(id); }
+      if (id) { triggerIdRef.current = triggerIdFor(id); void readDetail(id); }
     }
     syncDetail(); window.addEventListener('popstate', syncDetail);
     return () => { window.removeEventListener('popstate', syncDetail); activeIdRef.current = null; };
   }, []);
-  useLayoutEffect(() => { if (selected) closeRef.current?.focus(); else document.getElementById(triggerIdRef.current)?.focus(); }, [selected]);
+  // Fresh detail reads must not steal focus from a user already navigating the dialog.
+  useLayoutEffect(() => { if (selected) closeRef.current?.focus(); else document.getElementById(triggerIdRef.current)?.focus(); }, [selected?.id]);
   useLayoutEffect(() => {
     if (confirming) keepRef.current?.focus();
     else if (wasConfirming.current) (cancelRef.current && !cancelRef.current.disabled ? cancelRef.current : closeRef.current)?.focus();
@@ -74,7 +80,7 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
     window.setTimeout(() => document.getElementById(triggerIdRef.current)?.focus(), 0);
   }
   function openDetail(row: RegistrationOwn) {
-    readSequence.current++; activeIdRef.current = row.id; triggerIdRef.current = `registration-trigger-${row.id}`;
+    readSequence.current++; activeIdRef.current = row.id; triggerIdRef.current = triggerIdFor(row.id);
     history.pushState({}, '', `/my-registrations?registrationId=${row.id}`);
     setSelected(row); setConfirming(false); setMessage(''); setDetailError(''); setUncertain(false); setClosed(false); setChecking(false);
     void readDetail(row.id);
@@ -115,13 +121,16 @@ export function MyRegistrations({ expireSession }: { expireSession: (returnTo: s
     <h1 className="text-3xl font-bold">My Registrations</h1>
     {detailError && !selected && <div role="alert" className="mt-4"><p>{detailError}</p><button className={link} onClick={() => activeIdRef.current && void readDetail(activeIdRef.current)}>Try again</button></div>}
     {checking && !selected && <p role="status">Loading registration details…</p>}
-    {state === 'loading' ? <p role="status" className="mt-6">Loading registrations…</p> : state === 'error' ? <div role="alert" className="mt-6"><p>Unable to load registrations.</p><button className={link} onClick={() => setRetry(value => value + 1)}>Try again</button></div> : rows.length === 0 ? <p className="mt-6">You have no registrations yet. <a className={link} href="/events">Browse events</a></p> : <>
-      <ul className="mt-6 grid gap-4">{rows.map(row => <li key={row.id} className="rounded-2xl bg-white p-5 shadow">
-        <h2 className="text-xl font-bold"><a id={`registration-trigger-${row.id}`} className={link} href={`/my-registrations?registrationId=${row.id}`} onClick={event => { event.preventDefault(); openDetail(row); }}>{row.event.title}</a></h2>
-        <p className="mt-3">{dateRange(row.event)}</p><p className="mt-1">Location: {row.event.location}</p>
-        <p className="mt-1 break-all">Registration reference: {row.id}</p><p className="mt-1">Registered at: {dateFormat.format(new Date(row.registeredAt))} (Thailand time, UTC+7)</p>
-        <p className="mt-1">Status: {row.status}</p>{row.cancelledAt && <p className="mt-1">Cancelled at: {dateFormat.format(new Date(row.cancelledAt))} (Thailand time, UTC+7)</p>}
-        <a className={`${link} mt-3 inline-block min-h-11 py-2`} href={`/my-registrations?registrationId=${row.id}`} onClick={event => { event.preventDefault(); openDetail(row); }}>View registration</a>
+    {state === 'loading' ? <p role="status" className="mt-6">Loading registrations…</p> : state === 'error' ? <div role="alert" className="mt-6 rounded-2xl bg-white p-5 shadow"><p>Unable to load registrations.</p><button className={link} onClick={() => setRetry(value => value + 1)}>Try again</button></div> : rows.length === 0 ? <p className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6">You have no registrations yet. <a className={link} href="/events">Browse events</a></p> : <>
+      <ul className="mt-4 grid gap-4">{rows.map(row => <li key={row.id} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+          <h2 className="min-w-0 text-xl font-bold leading-snug"><a id={`registration-trigger-${row.id}`} className={`${link} break-words`} href={`/my-registrations?registrationId=${row.id}`} onClick={event => { event.preventDefault(); openDetail(row); }}>{row.event.title}</a></h2>
+          <TicketMark />
+          <span className="text-sm">Status: {row.status === 'ACTIVE' ? 'Active' : 'Cancelled'}</span>
+        </div>
+        <div className="mt-3 grid gap-2"><p>{dateRange(row.event)}</p><p className="break-words">Location: {row.event.location}</p></div>
+        <div className="mt-3 text-sm"><p className="break-all"><span className="font-semibold">Registration reference:</span> {row.id}</p><p className="mt-1"><span className="font-semibold">Registered at:</span> {dateFormat.format(new Date(row.registeredAt))} (Thailand time, UTC+7)</p>{row.cancelledAt && <p className="mt-1"><span className="font-semibold">Cancelled:</span> {dateFormat.format(new Date(row.cancelledAt))} (Thailand time, UTC+7)</p>}</div>
+        <div className="mt-3"><a className={`${link} inline-block min-h-11 py-2`} href={`/my-registrations?registrationId=${row.id}`} onClick={event => { event.preventDefault(); openDetail(row); }}>View registration</a></div>
       </li>)}</ul>
       <div className="mt-6 flex items-center gap-4"><button className="min-h-11 underline disabled:opacity-40" disabled={page <= 1} onClick={() => setPage(value => value - 1)}>Previous</button><span>Page {page} · {total} total</span><button className="min-h-11 underline disabled:opacity-40" disabled={page * 20 >= total} onClick={() => setPage(value => value + 1)}>Next</button></div>
     </>}

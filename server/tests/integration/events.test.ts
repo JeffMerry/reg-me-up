@@ -226,7 +226,7 @@ describe('F-03 registration APIs', () => {
     const fixtureHash = (await prisma.user.findUniqueOrThrow({ where: { id: owner } })).passwordHash;
     try {
       await prisma.user.createMany({ data: legacyParticipants.map(id => ({ id, email: `${id}@legacy.events.test`, passwordHash: fixtureHash, displayName: `Legacy ${id}`, role: 'PARTICIPANT' })) });
-      await prisma.event.create({ data: { id: legacyEvent, organizerId: owner, title: 'Legacy capacity 61', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 61, publicationStatus: 'PUBLISHED' } });
+      await prisma.event.create({ data: { id: legacyEvent, organizerId: owner, title: 'Legacy capacity 61', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 61, publicationStatus: 'PUBLISHED' } });
       await prisma.registration.createMany({ data: legacyParticipants.map((id, index) => ({ id: legacyRegistrations[index], eventId: legacyEvent, participantId: id, status: 'ACTIVE' })) });
       const beforeEvent = await prisma.event.findUniqueOrThrow({ where: { id: legacyEvent } });
       const beforeRegistrations = await prisma.registration.findMany({ where: { eventId: legacyEvent }, orderBy: { id: 'asc' } });
@@ -268,7 +268,7 @@ describe('F-03 registration APIs', () => {
 
   it('rejects the next Participant registration when a capacity-one event is full', async () => {
     const fullEvent = randomUUID();
-    await prisma.event.create({ data: { id: fullEvent, organizerId: owner, title: 'Capacity-one controlled exercise', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: fullEvent, organizerId: owner, title: 'Capacity-one controlled exercise', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
     try {
       const firstParticipant = await login(participant);
       const secondParticipant = await login(participant2);
@@ -293,7 +293,7 @@ describe('F-03 registration APIs', () => {
 
   it('registers a Participant and returns only their own persisted registration', async () => {
     const freshEvent = randomUUID();
-    await prisma.event.create({ data: { id: freshEvent, organizerId: owner, title: 'Open registration', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 2, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: freshEvent, organizerId: owner, title: 'Open registration', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 2, publicationStatus: 'PUBLISHED' } });
     try {
       const p = await login(participant);
       const response = await request(`/api/events/${freshEvent}/registrations`, { method: 'POST', cookie: p.cookie, token: p.token, body: {} });
@@ -342,7 +342,7 @@ describe('F-03 registration APIs', () => {
       await Promise.all([blocker.connect(), observer.connect()]);
       for (let repetition = 0; repetition < 21; repetition++) {
         const lastSeatEvent = randomUUID();
-        await prisma.event.create({ data: { id: lastSeatEvent, organizerId: owner, title: `Last seat ${repetition + 1}`, startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
+        await prisma.event.create({ data: { id: lastSeatEvent, organizerId: owner, title: `Last seat ${repetition + 1}`, startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
         let requests: Promise<Response>[] = [];
         try {
           const [p1, p2] = await Promise.all([login(participant), login(participant2)]);
@@ -376,7 +376,7 @@ describe('F-03 registration APIs', () => {
       await Promise.all([blocker.connect(), observer.connect()]);
       for (let repetition = 0; repetition < 21; repetition++) {
         const duplicateEvent = randomUUID();
-        await prisma.event.create({ data: { id: duplicateEvent, organizerId: owner, title: `Duplicate race ${repetition + 1}`, startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 3, publicationStatus: 'PUBLISHED' } });
+        await prisma.event.create({ data: { id: duplicateEvent, organizerId: owner, title: `Duplicate race ${repetition + 1}`, startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 3, publicationStatus: 'PUBLISHED' } });
         let requests: Promise<Response>[] = [];
         try {
           const [firstSession, secondSession] = await Promise.all([login(participant2), login(participant2)]);
@@ -405,7 +405,7 @@ describe('F-03 registration APIs', () => {
 
   it('returns a safe temporary-unavailable response when the Event lock times out', async () => {
     const lockEvent = randomUUID();
-    await prisma.event.create({ data: { id: lockEvent, organizerId: owner, title: 'Locked event', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 2, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: lockEvent, organizerId: owner, title: 'Locked event', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 2, publicationStatus: 'PUBLISHED' } });
     const blocker = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
     try {
       await blocker.connect(); await blocker.query('BEGIN'); await blocker.query('SELECT id FROM events WHERE id = $1::uuid FOR UPDATE', [lockEvent]);
@@ -423,7 +423,7 @@ describe('F-03 registration APIs', () => {
     const rollbackEvent = randomUUID(); const suffix = rollbackEvent.replaceAll('-', '');
     const functionName = `f03_fail_after_insert_${suffix}`; const triggerName = `f03_fail_after_insert_${suffix}`;
     const triggerClient = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
-    await prisma.event.create({ data: { id: rollbackEvent, organizerId: owner, title: 'Rollback registration', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: rollbackEvent, organizerId: owner, title: 'Rollback registration', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
     try {
       await triggerClient.connect();
       await triggerClient.query(`CREATE FUNCTION "${functionName}"() RETURNS trigger LANGUAGE plpgsql AS $f03$ BEGIN IF NEW.event_id = '${rollbackEvent}'::uuid THEN RAISE EXCEPTION 'intentional F-03 rollback test' USING ERRCODE = 'P0001'; END IF; RETURN NEW; END; $f03$`);
@@ -447,7 +447,7 @@ describe('F-03 registration APIs', () => {
     const key1 = randomInt(1, 2_000_000_000); const key2 = randomInt(1, 2_000_000_000);
     const barrier = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL }); const observer = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
     let requests: Promise<Response>[] = [];
-    await prisma.event.create({ data: { id: rollbackRaceEvent, organizerId: owner, title: 'Rollback with waiting registration', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: rollbackRaceEvent, organizerId: owner, title: 'Rollback with waiting registration', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
     try {
       await Promise.all([barrier.connect(), observer.connect()]);
       await barrier.query('SELECT pg_advisory_lock($1::int, $2::int)', [key1, key2]);
@@ -483,7 +483,7 @@ describe('F-03 registration APIs', () => {
 
   it('keeps a Registration readable after restarting the app with the same database', async () => {
     const persistentEvent = randomUUID();
-    await prisma.event.create({ data: { id: persistentEvent, organizerId: owner, title: 'Persistent registration', startsAt: new Date('2026-12-01T02:00:00Z'), endsAt: new Date('2026-12-01T04:00:00Z'), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
+    await prisma.event.create({ data: { id: persistentEvent, organizerId: owner, title: 'Persistent registration', startsAt: new Date(Date.now() + 86_400_000), endsAt: new Date(Date.now() + 93_600_000), location: 'A', capacity: 1, publicationStatus: 'PUBLISHED' } });
     let registrationId: string | undefined; let child: ChildProcess | undefined;
     try {
       const p = await login(participant2);

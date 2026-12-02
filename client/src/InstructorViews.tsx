@@ -9,7 +9,7 @@ const dateRange = (event: Pick<TeachingEvent, 'startsAt' | 'endsAt'>) => `${date
 const button = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-700 px-4 py-2 font-semibold text-white hover:bg-orange-800 disabled:opacity-50';
 const secondary = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-neutral-800 px-4 py-2 font-semibold text-white hover:bg-neutral-700 disabled:opacity-50';
 const link = 'font-semibold text-orange-800 underline';
-const field = 'w-full rounded-lg border border-neutral-400 bg-white px-3 py-2 focus:outline-2 focus:outline-orange-700';
+const field = 'form-field';
 
 async function responseJson<T>(response: Response): Promise<T> { return response.json() as Promise<T>; }
 function ErrorBox({ children }: { children: string }) { return <p role="alert" className="mt-4 text-red-800">{children}</p>; }
