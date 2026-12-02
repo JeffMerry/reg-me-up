@@ -1,6 +1,6 @@
 # RegMeUp — System-Level Software Design Specification
 
-Version0.8 — 2026-11-27 (Asia/Bangkok). Design and implementation checkpoint: baseline architecture plus reviewed Sprint2 F05/F06/F09 and F07 check-in are integrated through7c85dcc; F08 report remains a contract/design only. Existing architecture/endpoint/data definitions and later feature extensions below are retained. [Per-AC evidence](sprints/deliverable-2/feature-completion.md), [actual result matrix](sprints/deliverable-2/current-traceability.md) and [release readiness](sprints/deliverable-2/readiness.md) define executed scope and open verification. [SRS](srs.md) remains the requirement authority; no main deployment or full final architecture acceptance is claimed by this status update.
+Version0.9 — 2026-12-02 (Asia/Bangkok). F01-F10 are integrated through reviewed staging7d735ec, including implemented F08/report and F10/UI. **Section13 is the current integrated design; sections1-12 retain the Sprint1 baseline and dated design evolution.** Earlier statements that packages, tables or features are unimplemented apply to those historical checkpoints only. [Final package](sprints/final/README.md), [actual31-requirement matrix](sprints/final/traceability.md), [CI provenance](sprints/final/verification.md) and [Product DoD](sprints/final/product-dod.md) define current evidence and uncovered scope. [SRS](srs.md) remains the requirement authority. No Final main/deployment or independent UAT is claimed by this document candidate.
 
 ## 1. Architecture and stack
 
@@ -205,4 +205,83 @@ Remaining Sprint2 validation and release evidence are assigned to JeffMerry by t
 
 ## 12. F07 implementation checkpoint — 27 November 2026
 
-At feature candidate `0faf42a`, Attendance is implemented with UNIQUE registration FK, required checked-in timestamp and recorder FK. Owner-authorized roster reads use REPEATABLE READ and safe pagination; check-in uses the shared event row lock with trusted decision time and preserves management version/seat/history. Current eligibility is read after waiting; valid repeats return the original record before testing the new-creation window. Check-in UI is linked from My Events, reconciles uncertain outcomes through explicit GET, and ignores disposed callbacks. [Contract/API/data](sprints/sprint-3/f-07.md) and [actual tests/limits](sprints/sprint-3/f-07-evidence.md) supersede section11's F07 proposed/NOT RUN status for this candidate. F08 report design remains unimplemented. Feature review/main release/deployment are separate pending gates.
+At feature candidate `0faf42a`, Attendance is implemented with UNIQUE registration FK, required checked-in timestamp and recorder FK. Owner-authorized roster reads use REPEATABLE READ and safe pagination; check-in uses the shared event row lock with trusted decision time and preserves management version/seat/history. Current eligibility is read after waiting; valid repeats return the original record before testing the new-creation window. Check-in UI is linked from My Events, reconciles uncertain outcomes through explicit GET, and ignores disposed callbacks. [Contract/API/data](sprints/sprint-3/f-07.md) and [actual tests/limits](sprints/sprint-3/f-07-evidence.md) supersede section11's F07 proposed/NOT RUN status for this candidate. F08 was still unimplemented at this historical checkpoint; section13 records its later implementation and review.
+
+## 13. Current integrated design — 2 December 2026
+
+This section consolidates the implemented system at staging `7d735ec`, reviewed runtime head `ead682c`. It supersedes historical pending setup/F08/Instructor-role-only-ACTIVE statements above. Verification applies to the named C78 test merge, not to an unperformed Final main deployment. Normative feature details and exact AC/STS are in the complete contracts listed in the [Final PDF manifest](sprints/final/report-outline.md).
+
+### Architecture and persistence
+
+One React/TypeScript/Tailwind UI and Express backend use same-origin JSON/cookies. In local development Vite proxies API; production serves the built UI and API from the application image. PostgreSQL is external durable storage (Cloud SQL in the deployment design), not the temporary container filesystem. Prisma ORM/Migrate handles normal data access and additive migrations; bound SQL handles event/schedule locks and grouped reports. `app.ts` wires auth middleware and domain handlers. There is no public test/reset/clock endpoint.
+
+```mermaid
+flowchart LR
+  UI[React UI / same-origin cookie] --> API[Express auth / role / validation]
+  API --> DOMAIN[Owner-scoped lifecycle handlers]
+  DOMAIN --> ORM[Prisma transaction + bound SQL]
+  ORM --> DB[(PostgreSQL durable records / sessions)]
+  CI[Reviewed source / CI / image] --> RUN[Cloud Run application]
+  RUN --> DB
+```
+
+Pinned Node22.23.4/npm10.9.9/PostgreSQL17.11/Prisma7.10.1 and actual packages come from manifests/lockfile. C78 verifies install/migration/tests/build/Docker. [Schema](../server/prisma/schema.prisma) and reviewed migration SQL are the implemented data dictionary authority. No applied migration is rewritten by the Final docs work.
+
+| Table / aggregate | Current fields and important constraints |
+|---|---|
+| users | UUID, unique normalized email, passwordHash, displayName, single role PARTICIPANT/ORGANIZER/INSTRUCTOR, createdAt; password hash/role are never public registrant fields |
+| events | UUID/organizer FK/title/start/end/location/capacity/description/publicationStatus/createdAt; additive version integer and nullable registrationDeadline; end>start; explicit new/edit capacity1-60 enforced in app while older stored>60 remains readable |
+| registrations | UUID/event/participant FKs; ACTIVE or CANCELLED; registeredAt/cancelledAt; partial unique ACTIVE(event,participant); old IDs/history preserved across cancellation and new registration |
+| instructor_assignments | UUID/event/Instructor FKs/assignedAt/nullable endedAt; one current assignment/event; changes end history rather than overwriting it; assigned role/ownership/schedule checked by backend |
+| attendance | UUID; UNIQUE registration FK; required checkedInAt and checkedInBy user FK; event/person derived through registration; no edit/undo endpoint |
+| sessions | sid, serialized sess, expire/index; PostgreSQL-backed session store; no domain user FK inferred from serialized session payload |
+| _prisma_migrations | Applied migration identity/checksum history; preservation tested, never hand-edited or reset for release |
+
+### Auth, ownership, DTO and endpoint boundaries
+
+PostgreSQL server sessions use `regmeup.sid`, HttpOnly, SameSite=Lax, path `/`, Secure in production. Successful login regenerates SID/CSRF; logout destroys server session. Absolute login lifetime is8hours, with database role/identity checked on protected requests. Argon2id hashes are not returned. JSON writes require valid session/role plus CSRF/Origin checks. Production single-proxy trust is explicitly configured via `TRUST_PROXY_HOPS=1`, not unconditional client trust.
+
+| Operation / source | Public / Participant / Organizer / Instructor boundary |
+|---|---|
+| GET `/api/health`, `/api/ready` | Public availability check; a success says nothing about full product acceptance |
+| Auth csrf/login/me/logout | Bootstrap/login public; me/logout authenticated; generic login errors, safe role-specific return paths |
+| GET `/api/events`, `/api/events/:id` | Published public DTO only; no private registration/email/hash/session data |
+| POST `/api/events`; GET `/api/me/events` | Organizer-only; owner derived from session; validated immediate publication |
+| POST `/api/events/:eventId/registrations`; GET `/api/me/registrations`, `/:registrationId`; POST `/:registrationId/cancel` under `/api/me/registrations` | Participant-only; current user is subject; own row IDs only, cross-user reads/cancel safe404 |
+| GET/PATCH `/api/organizer/events/:eventId` | Owner Organizer-only private read/partial edit; expectedVersion required for edit; no client ownership override |
+| GET `/api/organizer/events/:eventId/registrations` | Owner Organizer-only safe roster/summary; authorization before private metadata |
+| GET `/api/organizer/instructors`; PUT/DELETE `/api/organizer/events/:eventId/instructor` | Organizer directory/owner event assignment; stale version, wrong role/start/overlap denied without mutations |
+| GET `/api/me/teaching-events`, `/:eventId` | Instructor-only, current assigned events; no Organizer rights or private Participant roster |
+| GET `/api/organizer/events/:eventId/check-ins`; POST `/api/organizer/events/:eventId/registrations/:registrationId/check-in` | Owner Organizer-only; exact ACTIVE ID/window; assigned Instructor/Participant/anonymous denied |
+| GET `/api/organizer/events/:eventId/report` | Owner Organizer-only read snapshot; Instructor assignment grants no report access |
+
+Private responses use no-store. Errors distinguish malformed JSON400, missing/expired session401, wrong role/CSRF403, safe non-owner/missing404, domain/version conflict409, invalid input422, known contention503 and uncertain outcome503. Client clears private data on expiry/denial, distinguishes failed reads from empty lists, preserves editable input on failure, and reconciles uncertain writes by authorized GET instead of automatic mutation replay. See each contract for exact code/field DTOs and precedence.
+
+### Transaction, version and report consistency
+
+`withEventWrite` uses READ COMMITTED with transaction-local lock_timeout2s/statement_timeout5s, Prisma maxWait5s/timeout10s. Registration/cancellation/check-in take the event row lock before state/count/time decisions. Schedule edits/Instructor assignment take the shared transaction advisory schedule mutex **before** the event lock; no handler takes that mutex after an event lock. This prevents inverse ordering across events. ExpectedVersion blocks stale edits/assignment, no-op retains version, and failed/rolled-back requests retain rows.
+
+Registration checks active duplicate before full, uses persisted ACTIVE counts/stored capacity and effective cutoff = deadline or start. Cancellation is pre-start, preserves history, repeated own CANCELLED is a no-op, and re-register creates a new ID. Explicit edit capacity must be integer1-60 and >=ACTIVE; omitted capacity preserves legacy>60. Instructor overlap uses half-open schedule intervals: adjacency allowed, overlap denied, including assigned event time edits. These are backend decisions under locks, not browser-authoritative checks.
+
+Check-in reads exact current ACTIVE registration and original attendance under the event lock. Existing attendance returns its original ID/time before new-creation-window evaluation. New attendance requires one trusted sampled decision time with startsAt<=now<endsAt. Cancelled old IDs cannot be used after re-registration. Event/registration/version/seats remain unchanged by check-in.
+
+F08 uses one REPEATABLE READ transaction for owner lookup and grouped report query. Group histories by event participant before summary/pagination: registered has ACTIVE; cancelled has CANCELLED history but no ACTIVE; attended has persisted attendance, counted once with earliest saved timestamp in contradictory legacy data. Preserve every original row. Stable order is displayName/participantId. `page` defaults1, `pageSize`20/max100; unknown/invalid query422, valid beyond-last page empty with full totals. Exact envelope:
+
+```text
+data.event: id,title,startsAt,endsAt
+data.summary: registered,cancelled,attended,unit="people"
+data.participants[]: participantId,displayName,currentStatus,attended,checkedInAt
+meta: page,pageSize,total
+```
+
+API times are UTC ISO milliseconds; UI shows Asia/Bangkok. Attendance is a subset of registered under valid lifecycle; historical contradictory data is not silently repaired. It must be disclosed as a data-quality finding if encountered in a real environment.
+
+### UI lifecycle and accessibility
+
+F10 keeps all existing owner destinations in a native top-layer Manage popover with keyboard opening/Arrow/Home/End/Tab, Escape focus return, outside dismissal and viewport positioning. My Events uses a desktop table at1280px and cards below; registration cards retain full UUIDs and meaningful Active/Cancelled text. Shared fields/focus/reduced-motion rules are CSS, not authorization. Registration detail updates its mounted list row on read so a list loading transition cannot remove the dialog's return target. Role/ownership remain enforced by API even when links are hidden.
+
+Automated320/390/1440px and interaction checks pass in C78, including9 mocked-API/built-UI F10 cases and3 real-DB Final journeys. Mocked fixtures are not persistence evidence. Human screen-reader/keyboard UAT is unperformed; do not claim full accessibility acceptance.
+
+### Configuration, release and acceptance
+
+Runtime env names, guarded synthetic setup, Docker/test/migration and pipeline steps are consolidated in [Final reproduction](sprints/final/setup-and-release.md). Main push deployment invokes required CI before build/deploy, records immutable image and migration outcome, and uses Cloud SQL external storage. Final main/tag/run/image/Cloud Run revision, actual post-deploy role/domain checks and before/after redeploy records must be entered by #75 in [handoff](sprints/final/handoff.md). A green PR CI or health endpoint cannot fill those fields. This #74 revision changes documents only and needs THN4 peer review.
