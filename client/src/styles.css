@@ -10,3 +10,52 @@
 
 body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
 main { overflow-wrap: anywhere; }
+
+:where(a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+body > #root > header :focus-visible { outline-color: white; }
+
+.form-field {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  font: inherit;
+}
+
+.form-field:disabled {
+  background: var(--color-canvas);
+  color: #737373;
+  cursor: not-allowed;
+}
+
+.form-field:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
+  .transition-shadow { transition: none; }
+}
+
+.event-title-link { font-weight: 600; color: var(--color-primary); text-decoration: underline; overflow-wrap: anywhere; }
+.event-schedule { display: grid; gap: 2px; line-height: 1.6; }
+.event-status { display: inline-block; max-width: 100%; white-space: nowrap; }
+.event-manage-button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 2px; border: 0; background: transparent; color: var(--color-primary); font: inherit; font-weight: 600; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+.event-action-panel { position: fixed; inset: auto; margin: 0; width: min(256px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 8px; border: 1px solid #ccc; border-radius: 12px; background: white; color: var(--color-ink); box-shadow: 0 4px 12px #1717171c; }
+.event-action-link { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; color: var(--color-primary); font-size: 14px; text-decoration: underline; }
+.event-action-link:hover, .event-action-link:focus-visible { background: var(--color-canvas); }
+.event-action-divider { border-top: 1px solid #ccc; margin-top: 4px; }
+.owner-event-table { display: none; }
+.owner-event-cards { display: grid; }
+@media (min-width: 1280px) {
+  .owner-event-table { display: block; }
+  .owner-event-cards { display: none; }
+}

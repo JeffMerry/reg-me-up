@@ -199,7 +199,7 @@ Resolve identity first, then combine the Participant's registration state with a
 
 ### UI-04 — My Registrations and UI-04-D
 
-**Layout:** Heading **My Registrations**. Horizontal cards on desktop; vertical cards on mobile.
+**Layout:** Heading **My Registrations** and the existing white registration cards at all viewport sizes. Keep the current type, spacing, border, shadow, orange link and button treatments used elsewhere. Place the ticket mark at the right of each card's heading, matching the event listing graphic; preserve the visible **View registration** action. Improve scanability by grouping event title, date/time, location, reference, registration timestamp and status in the card; keep complete values visible and let long values wrap. Active describes the registration record, not whether the event remains open.
 
 **List data:** Event name, date/time, location, registration status, registration timestamp, server-issued reference or registration ID, and **View registration**.
 
@@ -218,6 +218,8 @@ Resolve identity first, then combine the Participant's registration state with a
 ### UI-05 — Organizer Events
 
 **Layout:** Heading **My Events**, primary **Create event** action, desktop table/mobile cards.
+
+**F10 refinement:** Keep the existing desktop table/mobile card layout and site typography, spacing, white surfaces, gray borders, shadows, and orange links/actions. Use the UI system's dark gray `#171717` for the desktop table header with white text. Prevent words such as Closed from breaking mid-word. Show timezone once above the collection and start/end timestamps on separate lines. Shorten the count heading to **Registered** and use **Seats left** for remaining capacity. Keep status text readable in the existing text treatment. The event title links to public details. Replace the crowded action-link group with one text-style **Manage** control; its menu opens View registrations, Check-in, Attendance report, Edit event and Manage Instructor at their existing destinations. Support Enter/Space, Tab, Arrow/Home/End, Escape and outside-click dismissal; Escape restores focus to Manage. Preserve loading, empty, error and retry states. Presentation does not replace server authorization or alter registration policy.
 
 **Data:** Event name, date/time, location, active registration count / capacity, remaining seats, and **Seats available** / **Full** status.
 
@@ -258,7 +260,9 @@ Resolve identity first, then combine the Participant's registration state with a
 
 ### UI-07 — Event Registrations
 
-**Layout:** Breadcrumb → event name, date/time, location → registration/capacity/remaining-seat summary → table or cards.
+**Layout:** Breadcrumb → event name, date/time, location → registration/capacity/remaining-seat summary → desktop table / mobile cards.
+
+**F10 refinement:** Match the desktop registrations table to My Events: dark gray `#171717` header with white text, white body, light gray row separators, rounded outer border, and consistent cell padding. Keep the existing columns and mobile cards.
 
 **Columns:** Row number, registrant name, registration reference, registration timestamp, and status. Do not display phone numbers, email addresses, or other personal information without a corresponding requirement.
 

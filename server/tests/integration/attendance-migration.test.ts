@@ -5,6 +5,7 @@ import pg from 'pg';
 import { verifyTestDatabase } from '../../src/test-db-safety.js';
 
 beforeAll(async () => {
+  if (!process.env.DATABASE_URL || !process.env.TEST_DATABASE_URL) throw new Error('Separate guarded app/test databases required');
   const app = new pg.Client({ connectionString: process.env.DATABASE_URL }), test = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
   try { await app.connect(); await test.connect(); await verifyTestDatabase(app, test); }
   finally { await Promise.allSettled([app.end(), test.end()]); }

@@ -40,7 +40,7 @@ const roster = (page: Page) => page.getByRole('list', { name: 'Report participan
 async function open(page: Page) { await login(page); await page.goto(path()); await expect(roster(page)).toBeVisible(); }
 
 test('My Events entry, real check-in, refreshed report, reload and Back read persisted values', async ({ page }) => {
-  await login(page); await page.getByRole('link', { name: 'Attendance report', exact: true }).filter({ visible: true }).click();
+  await login(page); await page.getByRole('button', { name: /^Manage / }).filter({ visible: true }).click(); await page.getByRole('link', { name: 'Attendance report', exact: true }).filter({ visible: true }).click();
   await expect(page).toHaveURL(path()); await expect(roster(page)).toContainText('Not checked in');
   await page.goto(`/organizer/events/${eventId}/check-ins`);
   page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: 'Check in Report Student', exact: true }).click();

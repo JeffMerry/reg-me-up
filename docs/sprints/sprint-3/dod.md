@@ -1,5 +1,20 @@
 # Sprint 3 checkpoint Definition of Done
 
+## Final QA continuation — Issue #73
+
+- [x] Source audit identifies actual F07 AC01–08 and existing F05/F06/F09 assertions; old pending lists do not create duplicate work.
+- [x] F10 screen/state inventory, SRS NFR mapping, severity/disposition register and independent UAT template prepared in [QA/UAT](final-qa-uat.md).
+- [x] Three-width integrated lifecycle and F07 delayed-callback follow-up prepared; typecheck includes browser specs, production build and test discovery pass locally.
+- [x] User terminal unit retest passes93/93 in10 files (supplied screenshot17:20:48); resolves the agent-local six socket failures. Exact immutable test SHA is not shown in the screenshot.
+- [x] User local Compose integration passes137/137 in14 files (supplied output17:24:23), including F0720/F089 and existing feature regressions. No immutable tested SHA shown in output.
+- [x] Local browser regression passes103/103 with0 unexpected/flaky/skipped, verified from the HTML report; F0714/F0812/Final journey3 PASS. Representative320/1440 report captures inspected.
+- [x] Reviewed QA candidate `cb53461` passes [CI50](https://github.com/JeffMerry/reg-me-up/actions/runs/46639836344), including Docker build; JeffMerry approves starting the F10 plan implementation in PR78. This checkpoint predates the UI changes.
+- [x] F10 UI-01/UI-02 implemented in current candidate; focused production-bundle browser selections pass9/9, including My Registrations cards/ticket and Organizer Event Registrations table styling, with synthetic screenshots and keyboard/menu/dialog checks recorded in [QA/UAT](final-qa-uat.md).
+- [x] Current committed candidate `3037c87` passes [CI51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit93/93, integration137/137, browser112/112, typecheck/build and Docker build.
+- [ ] JeffMerry/user reviews rendered F10 implementation; independent accessibility review remains separate from automated checks.
+- [ ] Independent non-developer UAT records tester/date/release/expected/actual/findings; accepted fixes have independent retests.
+- [ ] JeffMerry completes final implementation review/approval and PR merges into staging. CI is passing, but this checklist does not infer review approval or merge.
+
 ## Final continuation — Issue #72, 1Dec2026
 
 Historical D2 gates below retain their checkpoint context; they do not establish Final completion. F08 contract0.1 approval is verified from PR #67. Final owner JeffMerry and peer reviewer THN4 follow the [Final plan](../final/plan.md).

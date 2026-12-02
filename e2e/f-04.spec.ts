@@ -67,7 +67,8 @@ test('event owner opens the registrations list from My Events', async ({ page })
   await login(page);
   await expect(page).toHaveURL(/\/organizer\/events$/);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.locator(`a[href="/organizer/events/${eventId}/registrations"]`).first().click();
+  await page.getByRole('button', { name: `Manage ${title}`, exact: true }).filter({ visible: true }).click();
+  await page.locator(`a[href="/organizer/events/${eventId}/registrations"]`).filter({ visible: true }).click();
   await expect(page).toHaveURL(`/organizer/events/${eventId}/registrations`);
   await expect(page.getByRole('heading', { name: `${title} — Registrations` })).toBeVisible();
   await expect(page.getByRole('cell', { name: 'F-04 Participant', exact: true })).toBeVisible();
