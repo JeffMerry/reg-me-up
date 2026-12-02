@@ -31,6 +31,20 @@ node --version
 npm --version
 npm ci
 docker compose up -d --wait
+docker compose port postgres 5432
+```
+
+Before generating Prisma or running a migration, create the private server configuration if it does not already exist. The following PowerShell command preserves an existing configuration:
+
+```powershell
+if (-not (Test-Path -LiteralPath server/.env)) { Copy-Item -LiteralPath server/.env.example -Destination server/.env }
+```
+
+Review `server/.env` privately before proceeding: `DATABASE_URL` must identify the intended local application database `regmeup_dev`, and `TEST_DATABASE_URL` its separate disposable `regmeup_test` database, using the actual Compose port reported above. Replace placeholder runtime settings following the README. Check that inherited process environment variables do not override these with a different target; do not print credentials into logs or evidence. Stop and correct any mismatch before `db:migrate`, because migration operates on the configured database. Do not substitute production connections for this local setup.
+
+Only after that configuration check, run:
+
+```text
 npm run db:generate
 npm run db:migrate
 npm run typecheck
@@ -38,7 +52,7 @@ npm run build
 npm run test:unit
 ```
 
-Configure `server/.env` privately from `server/.env.example` following README. `db:migrate` operates on its configured DB, so confirm the target first. Prepare guarded local test fixtures using the current helper rather than loading arbitrary runtime credentials:
+Prepare guarded local test fixtures using the current helper rather than loading arbitrary runtime credentials:
 
 ```text
 npm run test:integration:local
