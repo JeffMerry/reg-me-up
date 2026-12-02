@@ -1,5 +1,7 @@
 # Sprint 3 software test specification
 
+Current Final reconciliation2Dec2026: [CI46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650) passes93 unit/137 integration/112 browser plus build/Docker on latest reviewed runtime headead682c/test mergea5d9233. PR78 has final peer approval/staging merge7d735ec. CI51/3037c87 entries below are prior checkpoints; independent UAT and Final deployed durability remain incomplete. [Final matrix](../final/traceability.md) records all31 baseline IDs; [verification](../final/verification.md) separates head/checkout/staging identities.
+
 ## Final QA continuation — Issue #73, 2Dec2026
 
 Current committed candidate `3037c87389de74a5258cd7ef26f458c38e49e253` passes [CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit93/93, integration137/137, browser112/112, typecheck/build and Docker build. Earlier local terminal/report results remain historical checkpoints and are not treated as current-candidate evidence. Final implementation review and independent human UAT remain pending. See the [QA/UAT register](final-qa-uat.md).

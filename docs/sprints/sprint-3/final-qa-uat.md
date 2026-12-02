@@ -1,5 +1,7 @@
 # Final integrated QA and UAT — Issue #73
 
+Final reconciliation2Dec2026: latest runtime head is ead682c (dialog focus fix), not3037c87. [CI46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650/job/143504640561) passes93 unit/137 integration/112 browser plus build/Docker on test mergea5d9233. [JeffMerry APPROVED6152288871](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6152288871) at2Dec14:01:37UTC precedes staging merge7d735ec at14:13:39UTC. This supersedes earlier current-candidate/pending-review statements below; their historical results remain unchanged. Independent UAT remains NOT RUN despite Issue73 being closed. [Final matrix](../final/traceability.md), [Product DoD](../final/product-dod.md) and [handoff](../final/handoff.md) carry remaining acceptance/release work.
+
 Version 0.2 — 2 December 2026. Owner THN4; peer reviewer JeffMerry. This record separates historical local checks, current committed-candidate CI, and independent user acceptance. A result from a historical feature checkpoint is not automatically a result for the current integrated candidate.
 
 ## Candidate and scope
@@ -10,7 +12,7 @@ Version 0.2 — 2 December 2026. Owner THN4; peer reviewer JeffMerry. This recor
 | Integration branch | `sprint/03-staging` |
 | Working branch | `test/final-qa-f07-f10` |
 | Starting candidate observed | Historical starting point: `8cf5322` — merge of PR #77 (F08 report) into staging |
-| Current work | [PR #78](https://github.com/JeffMerry/reg-me-up/pull/78), working branch `test/final-qa-f07-f10`; current committed candidate `3037c87389de74a5258cd7ef26f458c38e49e253`. The three implementation, test, and evidence commits are included in this candidate. |
+| Current work | [PR #78](https://github.com/JeffMerry/reg-me-up/pull/78) APPROVED/MERGED; runtime head `ead682c7c77fcddbbbf14e59b543e474c7281efc`, staging merge `7d735ec5d4dad94481667e57c67cf75fac843cd8`. Docs #74 and release #75 remain open. |
 | F07 source of truth | [F07 contract](f-07.md) and [F07 execution evidence](f-07-evidence.md) |
 | F08 source of truth | [F08 contract](f-08.md) and [F08 execution evidence](f-08-evidence.md) |
 | F10 source of truth | [Refinement plan](../f-10-ui-refinement.md), UI specification and this integrated review |

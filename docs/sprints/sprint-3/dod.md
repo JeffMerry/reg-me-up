@@ -1,5 +1,7 @@
 # Sprint 3 checkpoint Definition of Done
 
+Final reconciliation2Dec2026: PR77 has THN4 approval/staging merge8cf5322; PR78 has JeffMerry approval on ead682c/staging merge7d735ec and CI46893793650 passing93 unit/137 integration/112 browser plus build/Docker. Those implementation/review/CI/staging gates supersede dated pending entries below. Independent UAT and Final main/deploy/submission remain incomplete. Use the [current Product DoD](../final/product-dod.md), [verification](../final/verification.md) and [handoff](../final/handoff.md) for Final acceptance; checklists below retain historical checkpoint context.
+
 ## Final QA continuation — Issue #73
 
 - [x] Source audit identifies actual F07 AC01–08 and existing F05/F06/F09 assertions; old pending lists do not create duplicate work.

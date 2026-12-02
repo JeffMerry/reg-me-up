@@ -1,6 +1,13 @@
 # Final delivery plan
 
-1 December 2026, Asia/Bangkok. This is preparation, not evidence of completed functionality or accepted release. Target submission: 13 December 2026, 23:59.
+Updated2 December 2026, Asia/Bangkok. Target submission:13 December 2026,23:59. This plan does not establish accepted release or submission. The [current Final package](README.md) records implementation/CI evidence and open UAT/deployment gates.
+
+## Current progress
+
+- #72 F08: PR77 approved by THN4 and merged into staging as8cf5322.
+- #73 QA/F10: PR78 approved by JeffMerry on ead682c and merged as7d735ec. CI46893793650 passes93 unit/137 integration/112 browser plus build/Docker. Issue73 is closed, but independent UAT remains outstanding in the [handoff](handoff.md).
+- #74: JeffMerry prepares this document candidate on `docs/final-docs` from7d735ec. THN4 review, final PDF/video/submission remain pending.
+- #75: THN4 owns final main/release/deploy/durability, with JeffMerry review. No Final deployment is inferred from feature merges.
 
 | Issue | Owner | Different teammate reviewer | Planned branch / PR |
 |---|---|---|---|

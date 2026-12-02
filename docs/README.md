@@ -1,6 +1,6 @@
 # RegMeUp engineering baseline
 
-Current Deliverable2 checkpoint27Nov2026: start with the [evidence index](sprints/deliverable-2/evidence-index.md), [complete current traceability](sprints/deliverable-2/current-traceability.md), [feature/AC completion](sprints/deliverable-2/feature-completion.md) and [readiness/remaining work](sprints/deliverable-2/readiness.md). These supersede historical pending implementation/result snapshots below only for the explicitly reconciled scope. Accepted main release/deployment and PDF/submission remain pending.
+Current Final candidate2Dec2026: start with the [Final package](sprints/final/README.md), [complete31-requirement matrix](sprints/final/traceability.md), [feature completion](sprints/final/completion.md), [CI/version evidence](sprints/final/verification.md) and [Product DoD](sprints/final/product-dod.md). F08 and F10 are implemented and reviewed into staging7d735ec; independent UAT, exact-source Final main/deployment, PDF/video/submission remain pending. The remainder of this index preserves the earlier baseline/D2 navigation and statuses; use the Final package for current results. Full assessed documents must be embedded in the single Final PDF, not replaced by links.
 
 Version 0.4 — 11 November 2026 (Asia/Bangkok)
 
