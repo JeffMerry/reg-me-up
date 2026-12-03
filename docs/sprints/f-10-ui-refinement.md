@@ -1,6 +1,8 @@
 # F-10 — cross-feature UI refinement plan
 
-Current integration2Dec2026: PR78 implementation was [approved by JeffMerry](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6152288871) on runtime headead682c and merged as7d735ec. [CI46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650) passes93 unit/137 integration/112 browser plus build/Docker. Earlier CI51/pending-review entries retain their checkpoint dates. Independent UAT is still NOT RUN; actual readiness is in the [Final Product DoD](../final/product-dod.md).
+Current status (3Dec2026): main614fc2d; release CI93/137/112, typecheck/build/Docker PASS; deployment PASS; manual UAT: 6/6 cases PASS (tested revision confirmation pending). [Latest records](../final/README.md). Older dated checkpoints below retain their original versions.
+
+Current integration 2Dec2026: PR78 implementation was [approved by JeffMerry](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6152288871) on runtime headead682c and merged as7d735ec. [CI 46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650) passes 93 unit/137 integration/112 browser plus build/Docker. Earlier CI 51/pending-review entries retain their checkpoint dates. Independent UAT is still NOT RUN; actual readiness is in the [Final Product DoD](../final/product-dod.md).
 
 | Item | Value |
 |---|---|
@@ -39,7 +41,7 @@ Suggested sequence:
 
 ## Final continuation — Issue #73
 
-The [QA/UAT register](sprint-3/final-qa-uat.md) inventories implemented screens and records verification provenance. Shared focus-visible outlines and reduced-motion support are implemented. The current committed PR candidate passes [CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit93/93, integration137/137, browser112/112, typecheck/build and Docker build. Initial local checks listed below precede the visual work and remain historical. F-10 remains in progress pending final implementation review, remaining UI feedback, and independent human UAT.
+The [QA/UAT register](sprint-3/final-qa-uat.md) inventories implemented screens and records verification provenance. Shared focus-visible outlines and reduced-motion support are implemented. The current committed PR candidate passes [CI run #51](https://github.com/JeffMerry/reg-me-up/actions/runs/46690416638): unit 93/93, integration 137/137, browser 112/112, typecheck/build and Docker build. Initial local checks listed below precede the visual work and remain historical. F-10 remains in progress pending final implementation review, remaining UI feedback, and independent human UAT.
 
 ## UI refinement backlog — 1 December 2026
 
@@ -108,4 +110,4 @@ F-10 covers presentation consistency, spacing and typography, responsive composi
 | 0.3 | 2026-12-01 | Added My Events table/actions and My Registrations card refinement backlog from user screenshots; defined visual direction, implementation order and review steps; updated initial automated checkpoint | UI-01/UI-02 planned; implementation and visual review pending |
 | 0.4 | 2026-12-01 | Implemented UI-01/UI-02 after PR78 plan review; added production-bundle browser selections and responsive captures; corrected QA candidate/CI identity | Local browser results in QA register; full DB-backed rerun blocked by agent Docker permission; implementation review pending |
 | 0.5 | 2026-12-01 | Restored My Registrations to cards with a right-side ticket mark; aligned the separate Organizer Event Registrations table with the My Events table header and row styling | Typecheck/build and F10 browser selections PASS; implementation review pending |
-| 0.6 | 2026-12-02 | Recorded implementation commits and current PR CI results; distinguished historical local runs from current candidate evidence | CI51 PASS; final implementation review and independent UAT pending |
+| 0.6 | 2026-12-02 | Recorded implementation commits and current PR CI results; distinguished historical local runs from current candidate evidence | CI 51 PASS; final implementation review and independent UAT pending |

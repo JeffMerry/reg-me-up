@@ -1,16 +1,18 @@
 # RegMeUp — Requirements and verification traceability
 
-Current reconciliation, version0.9 /2Dec2026: the [Final31-requirement matrix](final/traceability.md) maps every11 FR,13 BR and7 NFR to feature/sprint/AC/planned test/actual selection/result/tested identity, including implemented F08 and F10. [Feature completion](final/completion.md) and [verified CI](final/verification.md) record93 unit/137 integration/112 browser on reviewed head ead682c/test merge a5d9233, integrated at staging7d735ec. Independent UAT, final main/deployment and submitted identity are INCOMPLETE. All matrices and execution paragraphs below are historical checkpoints, not the current result register; retained NOT RUN statements must not override the Final matrix.
+Current status (3Dec2026): main614fc2d; release CI93/137/112, typecheck/build/Docker PASS; deployment PASS; manual UAT: 6/6 cases PASS (tested revision confirmation pending). [Latest records](final/README.md). Older dated checkpoints below retain their original versions.
 
-CI run [45966205796](https://github.com/JeffMerry/reg-me-up/actions/runs/45966205796) on tested commit `0dd48000cd0b5146ce16aedf5e0f00520ca36de3` completed successfully on 27 November 2026. Unit **93/93**, PostgreSQL integration **94/94**, and browser **62/62** passed, including all five F-09 browser cases; typecheck, client/server build, migrations/seed, and Docker image build passed. These are automated CI results for this SHA; peer merge approval and post-deployment acceptance under #45 remain separate.
+Current reconciliation, version 0.9 /2Dec2026: the [Final31-requirement matrix](final/traceability.md) maps every 11 FR,13 BR and7 NFR to feature/sprint/AC/planned test/actual selection/result/tested identity, including implemented F08 and F10. [Feature completion](final/completion.md) and [verified CI](final/verification.md) record93 unit/137 integration/112 browser on reviewed headead682c/test merge `a5d9233`, integrated at staging7d735ec. Independent UAT, final main/deployment and submitted identity are INCOMPLETE. All matrices and execution paragraphs below are historical checkpoints, not the current result register; retained NOT RUN statements must not override the Final matrix.
+
+CI run [45966205796](https://github.com/JeffMerry/reg-me-up/actions/runs/45966205796) on tested commit `0dd48000cd0b5146ce16aedf5e0f00520ca36de3` completed successfully on27November 2026. Unit **93/93**, PostgreSQL integration **94/94**, and browser **62/62** passed, including all five F-09 browser cases; typecheck, client/server build, migrations/seed, and Docker image build passed. These are automated CI results for this SHA; peer merge approval and post-deployment acceptance under #45 remain separate.
 
 For F-09, this verified execution supersedes historical NOT RUN design entries for the automated scope in [STS](sprints/sprint-2/sts.md). FR-10/11, BR-11/12/13 and applicable NFR checks are exercised by the Instructor API, migration, overlap and browser suites. This does not mark unexecuted manual/redeploy checks complete. [Current evidence](sprints/sprint-2/f-09-evidence.md).
 
-Latest F-06 execution update27Nov2026: owner edit API/UI/deadline candidate `4cce15d` now has24 pure-rule,17 API/DB and10 browser cases passing locally (complete regression87 unit/81 integration/57 browser, typecheck/build). [F-06 mapping and actual RED/GREEN](sprints/sprint-2/f-06-evidence.md) supersedes F-06 NOT RUN entries below only for executed scope: AC01–06 and UI/persistence portion of AC07. Instructor overlap/role/assign-vs-edit integration and accepted release remain pending; no historical result is relabeled as a current pass.
+Latest F-06 execution update 27Nov2026: owner edit API/UI/deadline candidate `4cce15d` now has 24 pure-rule,17 API/DB and10 browser cases passing locally (complete regression87 unit/81 integration/57 browser, typecheck/build). [F-06 mapping and actual RED/GREEN](sprints/sprint-2/f-06-evidence.md) supersedes F-06 NOT RUN entries below only for executed scope: AC01–06 and UI/persistence portion of AC07. Instructor overlap/role/assign-vs-edit integration and accepted release remain pending; no historical result is relabeled as a current pass.
 
 Version 0.7 — 2026-11-27. Integrates Lab7 release #62 with Sprint2 staging after #57/#59. Sources: [SRS](srs.md), [features](features.md), [System SDS](system-sds.md), [UI baseline](ui-spec.md), [Sprint 1 STS](sprints/sprint-1/sts.md).
 
-Historical design matrices and revision rows below preserve their original checkpoints. Lab7 local unit63/integration44/F-02 browser15 results are in [capacity evidence](evidence/lab7/RED-publish-capacity.md), with each run's source disclosure. F-05 results are in the [execution update](#f-05-execution-update--26-november-2026), and shared version results in [foundation evidence](sprints/sprint-2/event-version-evidence.md). These separate runs do not establish a pass for the combined source; the synchronization PR records fresh verification. Integrated Sprint2 acceptance/release remains pending. No baseline requirement is removed.
+Historical design matrices and revision rows below preserve their original checkpoints. Lab7 local unit 63/integration 44/F-02 browser 15 results are in [capacity evidence](evidence/lab7/RED-publish-capacity.md), with each run's source disclosure. F-05 results are in the [execution update](#f-05-execution-update--26-november-2026), and shared version results in [foundation evidence](sprints/sprint-2/event-version-evidence.md). These separate runs do not establish a pass for the combined source; the synchronization PR records fresh verification. Integrated Sprint2 acceptance/release remains pending. No baseline requirement is removed.
 
 ## 1. Functional requirements
 
@@ -112,9 +114,9 @@ The Lab 7 announcement removes the TA approval gate for this change; teammate co
 | 0.6 | 2026-11-26 | Linked actual Lab7 contract/implementation reviews and local results; clarified that historical NOT RUN design entries are not current execution status | Release documentation pending teammate review; candidate CI/deployment pending |
 | 0.7 | 2026-11-27 | Combined Lab7/Sprint2 evidence and retained both branch revision histories | Synchronization PR review/combined verification pending |
 
-## Sprint 2 extension — 25 November 2026
+## Sprint 2 extension — 25 November2026
 
-Revision26Nov2026: this matrix supplements historical baseline rows above for the confirmed Sprint2 policy. [STS](sprints/sprint-2/sts.md) defines every planned ID. Actual file/name/measurement, tested commit/run and result are **TBD / NOT RUN** for every row; no measured coverage percentage or formal PR APPROVED is claimed. Policy confirmation and named owners are recorded in [review-record.md](sprints/sprint-2/review-record.md); Kittithat owns F-05/F-06/locks/integration, Thanatip owns F-09/schema/release evidence, with cross-review. Baseline IDs retained. The full candidate matrix must later reconcile actual Sprint1 results and remaining Sprint3 checks under #45.
+Revision 26Nov2026: this matrix supplements historical baseline rows above for the confirmed Sprint2 policy. [STS](sprints/sprint-2/sts.md) defines every planned ID. Actual file/name/measurement, tested commit/run and result are **TBD / NOT RUN** for every row; no measured coverage percentage or formal PR APPROVED is claimed. Policy confirmation and named owners are recorded in [review-record.md](sprints/sprint-2/review-record.md); Kittithat owns F-05/F-06/locks/integration, Thanatip owns F-09/schema/release evidence, with cross-review. Baseline IDs retained. The full candidate matrix must later reconcile actual Sprint1 results and remaining Sprint3 checks under #45.
 
 | Requirement | Feature / sprint | AC | Planned tests | Actual file/test/measurement | Result / tested version |
 |---|---|---|---|---|---|
@@ -126,7 +128,7 @@ Revision26Nov2026: this matrix supplements historical baseline rows above for th
 | BR-05 | F-05/06/09 /2 | S2-F05-AC05; S2-F06-AC05; S2-F09-AC05 | S2-T05-05; S2-T06-05; S2-T09-06 | TBD | NOT RUN / TBD |
 | FR-10; BR-11/12 | F-09 /2 | S2-F09-AC01–03/05 | S2-T09-01–04/06 | TBD | NOT RUN / TBD |
 | FR-11; BR-13 | F-09 /2 | S2-F09-AC04/05/07 | S2-T09-05/06/08 | TBD | NOT RUN / TBD |
-| NFR-01 | Shared auth/new APIs /2 | Access AC in all3 contracts | S2-T05-05; S2-T06-05; S2-T09-06 + TEST-09 | TBD | NOT RUN / TBD |
+| NFR-01 | Shared auth/new APIs /2 | Access AC in all 3 contracts | S2-T05-05; S2-T06-05; S2-T09-06 + TEST-09 | TBD | NOT RUN / TBD |
 | NFR-02 | F-05/06 /2 | S2-F05-AC06; S2-F06-AC07 | S2-T05-07; S2-T06-08; post-deploy retrieval | TBD | NOT RUN / TBD |
 | NFR-03 | F-03/05/06 /2 | S2-F05-AC06; S2-F06-AC06 | S2-T05-06; S2-T06-06 + TEST-06/07 | TBD | NOT RUN / TBD |
 | NFR-04 | F-01/09 role extension /1–2 | S2-F09-AC04/06 | S2-T09-05/07 + TEST-02/12 | TBD | NOT RUN / TBD |
@@ -134,7 +136,7 @@ Revision26Nov2026: this matrix supplements historical baseline rows above for th
 | NFR-06 | F-05/06/09 /2 | S2-F05-AC06; S2-F06-AC07; S2-F09-AC07 | S2-T05-07; S2-T06-08; S2-T09-08 | TBD | NOT RUN / TBD |
 | NFR-07 | F-09 /2 | S2-F09-AC04–06 | S2-T09-05–07 | TBD | NOT RUN / TBD |
 
-Q-04–Q-08/related FR/BR and legacy policy are CONFIRMED in THN4 review6068033006 (COMMENTED) on26Nov2026; formal follow-up approval/merge remains pending. TA change-request approval for Lab7 is waived by the supplied announcement; link its original record when available. F-07/F-08 remain planned under #44; no Sprint3 completion implied by this mapping.
+Q-04–Q-08/related FR/BR and legacy policy are CONFIRMED in THN4 review6068033006 (COMMENTED) on 26Nov2026; formal follow-up approval/merge remains pending. TA change-request approval for Lab7 is waived by the supplied announcement; link its original record when available. F-07/F-08 remain planned under #44; no Sprint3 completion implied by this mapping.
 
 ## F-05 execution update — 26 November 2026
 
@@ -158,13 +160,13 @@ CI update (27 November 2026, run 45961985966 at commit 2d57965): full unit PASS 
 
 Latest F-09 verification (27 November 2026): E2E PASS 5/5; focused unit PASS 6/6; typecheck/build PASS; integration PASS reported by the developer (successful log/counts not supplied). This supersedes earlier F-09 DB/browser NOT RUN entries for that scope. Full unit regression PASS 93/93 tests in 10/10 files, confirmed by the developer-provided Vitest screenshot; release acceptance remains separate. See docs/sprints/sprint-2/f-09-evidence.md.
 
-Latest F-09 implementation update27Nov2026: F-09 uncommitted code candidate is in the working tree on `feature/f-09-instructor`; pure interval rule RED/GREEN and typecheck/build evidence are recorded in [F-09 evidence](sprints/sprint-2/f-09-evidence.md). Guarded PostgreSQL, API/DB migration/race and browser tests are NOT RUN because local DB/loopback access returned EACCES. No F-09 acceptance is inferred as passed.
+Latest F-09 implementation update 27Nov2026: F-09 uncommitted code candidate is in the working tree on `feature/f-09-instructor`; pure interval rule RED/GREEN and typecheck/build evidence are recorded in [F-09 evidence](sprints/sprint-2/f-09-evidence.md). Guarded PostgreSQL, API/DB migration/race and browser tests are NOT RUN because local DB/loopback access returned EACCES. No F-09 acceptance is inferred as passed.
 
 </details>
 
 ## Sprint 3 contract mapping — 27 November 2026
 
-Sprint2 acceptance selection update: [gap evidence](sprints/sprint-2/acceptance-evidence.md) at `5036b1d` maps F05 AC04, F06 cutoff/assigned adjacency and F09 restart/assignment race/removal/rollback/access/UI assertions to13 new API/DB and11 new browser cases. Full integration107/unit93, typecheck/build pass locally. These exact selections supersede historical pending statements above; they do not imply whole-AC coverage, accepted release, cloud persistence or F07 execution. Equal-start teaching tie has an explicit validity disposition, not a fabricated pass. Candidate G05 and deployment/human G06 remain pending.
+Sprint2 acceptance selection update: [gap evidence](sprints/sprint-2/acceptance-evidence.md) at `5036b1d` maps F05 AC04, F06 cutoff/assigned adjacency and F09 restart/assignment race/removal/rollback/access/UI assertions to13 new API/DB and11 new browser cases. Full integration 107/unit 93, typecheck/build pass locally. These exact selections supersede historical pending statements above; they do not imply whole-AC coverage, accepted release, cloud persistence or F07 execution. Equal-start teaching tie has an explicit validity disposition, not a fabricated pass. Candidate G05 and deployment/human G06 remain pending.
 
 Confirmed Q09 and technical reviewable contracts supplement baseline IDs without deleting them. [Sprint2 audit](sprints/sprint-2/acceptance-audit.md) supersedes old Instructor-pending statements only for specifically executed overlap/role/race scope; remaining AC and release are explicit. User-confirmed ownership: JeffMerry implements/tests/integrates and compiles release evidence; THN4 reviews. No Sprint3 test has run.
 
@@ -184,7 +186,7 @@ The preceding NOT RUN contract checkpoint is superseded only for [these actual F
 
 | Requirement → AC/STS | Actual executable selection | Result/version |
 |---|---|---|
-| FR08/BR09 → S3-F07-AC01–04 / T07-01–04 | `server/tests/integration/check-ins.test.ts`: persisted actor/time/readback,6 boundaries,2 observed wait/time crossings, same-ID contention/repeat, cancelled/new-ID/invalid/wrong-event | Selected assertions PASS;20 total API cases at0faf42a |
+| FR08/BR09 → S3-F07-AC01–04 / T07-01–04 | `server/tests/integration/check-ins.test.ts`: persisted actor/time/readback,6 boundaries,2 observed wait/time crossings, same-ID contention/repeat, cancelled/new-ID/invalid/wrong-event | Selected assertions PASS;20 total API cases at 0faf42a |
 | BR05/NFR01 → AC05 / T07-05 | Direct anonymous/Participant/assigned Instructor/non-owner/expiry/CSRF/Origin matrix, exact safe roster DTOs and unchanged state | PASS; no UI-only authorization claim |
 | NFR03 → AC06 / T07-06 | Observed cancel/edit/check-in lock waits and start crossing; deferred commit rollback; real bounded contention503 |6 API cases PASS |
 | NFR02 → AC07 / T07-07 | New app process retrieves same saved attendance without seed;21 tied registration rows; `attendance-migration.test.ts` preservation/constraints | PASS locally; cloud redeploy NOT RUN |

@@ -1,61 +1,50 @@
 # Final UAT, release and submission record
 
-2 December 2026. This is an explicit **unfilled acceptance record**, not execution evidence. #74 JeffMerry coordinates the document; #75 THN4 supplies actual release/deploy checks. Issue73 is closed, but the PR78 approval explicitly leaves independent UAT outstanding. Record the real outcome even if a gate fails; no checkbox is completed from an Issue's state alone.
+Updated 3 December 2026 (Asia/Bangkok). Owners: JeffMerry #74 documents/submission; THN4 #75 release; independent testers provide UAT and final acceptance.
 
-## Independent UAT and retests
+## Release and deployment
 
-| Field | Required actual value | Current status |
-|---|---|---|
-| Independent tester/name/relationship to developers | Actual person who did not develop the product; peer developer review is insufficient | NOT PROVIDED |
-| Date/timezone, browser/device and assistive technology | Actual execution details | NOT RUN |
-| Candidate commit/tag, deployed URL/revision | Exact assessed source and deployment | PENDING #75 |
-| Relevant Lab6 case IDs and selected affected journeys | Reuse applicable Lab6 cases; do not invent earlier results | NOT MAPPED TO AN ACTUAL TESTER RUN |
-| Preconditions / synthetic account and record references | Safe role/IDs, no credentials | NOT RECORDED |
-| Steps / expected / actual / PASS-FAIL-BLOCKED | Tester records register/cancel/re-register/check-in/report; edit/capacity/deadline; Instructor history/access; wrong-role/owner denials | NOT RUN |
-| Keyboard/screen-reader/accessibility findings | Real navigation/focus/Escape/labels/announcements and device sizes | NOT RUN |
-| Defect ID/severity/disposition/fix SHA | Assign owning feature and accepted action for each actual finding | PENDING FINDINGS |
-| Independent retest/date/version/result | Affected journeys repeated after accepted fixes | NOT RUN |
-
-The [existing QA UAT scenarios](../sprints/sprint-3/final-qa-uat.md#uat-scenario-checklist) are the starting checklist. No new product policy is created by this record. Keep the original tester report as evidence when received.
-
-## Release and deployment identity
-
-| Field | Actual value |
+| Field | Verified value |
 |---|---|
-| Reviewed staging candidate / document PR | Starting staging `7d735ec`; document [PR79](https://github.com/JeffMerry/reg-me-up/pull/79) (`docs/final-docs` to `sprint/03-staging`), THN4 review pending; final release staging SHA PENDING |
-| Release PR / author / independent peer approval | PENDING #75 |
-| Immutable submitted main SHA / tag | PENDING; no tag created by this task |
-| Final CI run/job / tested SHA / counts / failures/skips | PENDING for release; prior C78 is in [verification](verification.md) |
-| Delivery run/job and image digest | PENDING #75 |
-| Migration job/result and checksum preservation | PENDING #75 |
-| Cloud Run region/service/revision/traffic/URL | PENDING #75; do not reuse old revision as Final proof |
-| Post-deploy health/ready and major positive/negative journeys | NOT RUN for Final |
+| Document integration | PR79, head `9d26d61`, THN4 APPROVED 2Dec16:11:44 UTC; merge `4dd74b1` |
+| Release | [PR81](https://github.com/JeffMerry/reg-me-up/pull/81), THN4 author, JeffMerry APPROVED 2Dec17:10:06 UTC |
+| Main | `614fc2d5f162424861d4fd1a0f5cfcbed7871e25`, merged 2Dec17:11:06 UTC |
+| CI | [Run46932263482](https://github.com/JeffMerry/reg-me-up/actions/runs/46932263482), test job143643912329; 93 unit / 137 integration / 112 browser PASS; typecheck/build/Docker PASS |
+| Deployment | job 143645156146; SUCCESS |
+| Image digest | `sha256:3cdce748dedafbaba61369c48d76b76a73bdf5a7b50fb18c9e15593565a42156` |
+| Migration | `regmeup-migrate-9cbjn` completed successfully |
+| Cloud Run | project `cpe334-reg-me-up-513615`; region `asia-southeast1`; service `regmeup`; revision `regmeup-00011-6gs`; traffic 100% |
+| URL | https://regmeup-nxoa6mi4ha-as.a.run.app |
+| Public smoke | PASS: `/api/health`, `/api/ready`, `/api/events`, `/`; 3Dec00:17:23 Asia/Bangkok |
 
-## Durable-data operation
+## Independent UAT
 
-Capture exact before/after source version, operation time and revision, with role/steps/expected/actual. Use real authorized API/DB-backed reads, not local browser state. Do not create or mutate production data from this document.
-
-| Record group | Before restart/redeploy | Actual operation identity | After retrieval / comparison |
-|---|---|---|---|
-| Registration + cancellation + re-registration history | IDs/status/times PENDING | Run/revision/time PENDING | NOT RUN |
-| Current/ended Instructor assignment and teaching retrieval | Event/instructor/assignment IDs PENDING | PENDING | NOT RUN |
-| Attendance | Registration/attendance/actor IDs and original timestamp PENDING | PENDING | NOT RUN |
-| F08 report | Expected distinct registered/cancelled/attended, participant IDs/time PENDING | Same named deployed version | NOT RUN |
-
-An unsuccessful operation is FAIL/BLOCKED, not silently replaced by a later screenshot. Retest a newly reviewed version when needed and retain both records.
-
-## PDF, video and human submission
-
-| Field | Actual value / gate |
+| Item | Record |
 |---|---|
-| Final PDF filename/version and immutable source | PENDING; [manifest](report-outline.md) is prepared, final PDF not built |
-| Full appendices/page navigation, captions/readability | PENDING rendered final inspection |
-| Both students' joint actual-product demo | NOT RECORDED |
-| YouTube title/URL/view permission and segment timestamps | PENDING; no invented video URL |
-| Exact demonstrated deployed version | PENDING, must match assessed release |
-| Final PDF SHA256 | PENDING; compute after the final bytes and store here or separate receipt, not inside the PDF being hashed |
-| THN4 final report/release cross-check | PENDING |
-| Human submitter/date/time/LEB2 receipt | NOT SUBMITTED; due13Dec2026 23:59 Asia/Bangkok |
-| Grading access checked and retained | PENDING actual deployment/repository access check |
+| Results | [FINAL-UAT-01–06](uat-case-pack.md): PASS, 30/30 revised manual actions |
+| Testers | Kawinpop Churari (softkoi): 01–03; Benjamin Garforth: 04–06 |
+| Evidence | Screenshots on the product URL above; Chrome Incognito; available timestamps/IDs listed per case; UAT-05 date/time and some device/browser details remain unrecorded |
+| Scope | Actions/Expected/Actual follow the supplied images; omitted checks remain listed in the execution pack |
+| Tested SHA/revision | PENDING confirmation of the version used during UAT; not inferred from current main |
+| Final independent release decision | PENDING |
+| Defect-fix retest | NOT RUN; record separately if an accepted defect is fixed |
 
-Only the authorized human submission and real receipt close the submission gate. A docs merge does not close #74 or establish UAT/deployment readiness.
+## Remaining evidence
+
+| Item | Needed |
+|---|---|
+| Cloud retention | Same registration/cancellation, assignment, attendance and report records before → real restart/redeploy → after, without reseed/reset |
+| UAT metadata | Tested SHA/revision and missing execution dates/device details; final tester decision |
+| Final PDF | Filename/version, rendered page/link check, submitted commit/tag, SHA256 after final bytes |
+| Joint video | Title, YouTube URL/access, demonstrated version and timestamps; at most 4 minutes |
+| Human submission | Submitter, date/time, LEB2 receipt and grading-access check |
+| Deadline | 13 December 2026, 23:59 Asia/Bangkok |
+
+Record a later documentation release separately from the UAT version. #74 and #75 remain open until their remaining evidence is complete.
+
+## Before the documentation merge
+
+1. Keep the current UAT version/result recorded separately from the later documentation release.
+2. If using the docs-triggered redeploy for retention evidence, capture the existing registration/history, Instructor, check-in and report records before merge.
+3. After teammate review and CI, merge the docs and image files together; Deploy demo supplies the new main/run/revision.
+4. Read the same records after deployment and compare IDs/status/time/counts. Report API HTTP403 / FORBIDDEN evidence is stored as `docs/evidence/final/reg-me-up-uat/UAT-04/06.png`; include it with the documentation merge.

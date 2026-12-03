@@ -1,17 +1,39 @@
-# Selected program demonstrations and evidence provenance
+# Program evidence
 
-2 December 2026. This register makes each selected figure reviewable: feature/AC, actor, starting condition, steps, expected/actual, source version and limit. Embed readable selected figures and their captions in PDF Part A; no image is synthesized by this docs task. Final deployed counterparts are NOT RUN and must be supplied by #75 before submission.
+Manual evidence: [6 UAT cases / 30 actions PASS](uat-case-pack.md). Automated evidence: [release 93 unit / 137 integration / 112 browser PASS](verification.md).
 
-| ID / feature / AC | Actor and conditions / steps | Expected and recorded actual | Source / limitation |
+## Manual product demonstrations
+
+| Case | Demonstration | Tester | Main evidence URL |
 |---|---|---|---|
-| FP01 / F03+F05+F07+F08; AC across Final journey | Synthetic Participant/own capacity-one published event: register, cancel before start, re-register with new ID. Fixture explicitly moves event into check-in window; owner checks in, repeats, tries old CANCELLED ID, opens report and reloads | Real HTTP201/200/new201/attendance201/repeat200/old-ID409; original attendance ID/time/actor and unchanged event version/capacity; report1 registered/0 cancelled/1 attended | `e2e/final-acceptance.spec.ts`,3 real guarded-DB cases PASS C78. [320px](../evidence/final/automated-qa/final-report-320.png), [390px](../evidence/final/automated-qa/final-report-390.png), [1440px](../evidence/final/automated-qa/final-report-1440.png) were retained from earlier local103-case run without an immutable SHA. Do not relabel those screenshot bytes as C78/deployed capture |
-| FP02 / F08 AC01/02/05 | Owner of mixed registration histories; P1 cancelled twice then ACTIVE+attendance, P2 cancelled twice, P3 ACTIVE; read report | Expected/actual2 registered,1 cancelled,1 attended,3 distinct people. Separate21-name page/81-person legacy fixtures preserve totals without truncation | Real DB assertions in `reports.test.ts`, C78 PASS9; [embedded actual excerpt](test-excerpts.md). Selected API/DB test evidence, not a fabricated UI screenshot |
-| FP03 / F08 AC04 / NFR01 | Anonymous, Participant, assigned Instructor and other Organizer request same existing event report; legitimate owner is positive control |401/403/403/404; no private title for other owner; exact DTO allowlist; source rows unchanged | Actual real-HTTP/DB test in `reports.test.ts`, C78 PASS; embed [access excerpt](test-excerpts.md). Final deployed backend screen dump remains pending |
-| FP04 / F10 / NFR06 | Synthetic UI fixtures with long title/location/UUID; open Manage by keyboard at320/390/1440; Arrow/Home/End/Tab, Escape, outside click; registration dialog focus | Existing five action URLs retained, menu within viewport, focus restored, statuses visible and no page overflow | `e2e/f-10.spec.ts`,9 real browser/built-UI cases PASS C78, **mocked APIs**. [My Events1440](../evidence/final/automated-qa/f10-my-events-1440.png), [menu320](../evidence/final/automated-qa/f10-actions-320.png), [registrations390](../evidence/final/automated-qa/f10-my-registrations-390.png). Committed curated render provenance is in QA register; no database proof from these figures |
-| FP05 / BR01, BR02, BR06, BR09 / negative boundaries | New publication61; competing last seat; exact registration cutoff; ineligible/out-of-window check-in |422/no insert; one contender success; exact cutoff closed; old registration409 and original state preserved | Existing events/management/check-in integration assertions and Final journey PASS C78. Final assessed deployed rejection captures/IDs PENDING #75 |
+| UAT-01 | Register → cancel → new ACTIVE ID; retained old history | Kawinpop Churari | [UAT-01](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-01) |
+| UAT-02 | Owner check-in, read-back timestamp and API IDs | Kawinpop Churari | [UAT-02](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-02) |
+| UAT-03 | Report Registered 1 / Cancelled 0 / Attended 1 | Kawinpop Churari | [UAT-03](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-03) |
+| UAT-04 | Login/role/ownership screens, owner roster and supplemental Report API 403 | Benjamin Garforth | [UAT-04](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-04) |
+| UAT-05 | Desktop/320 × 390 px, visible focus and status messages | Benjamin Garforth | [UAT-05](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-05) |
+| UAT-06 | Cancellation, capacity, assignment, overlap/non-overlap and teaching access | Benjamin Garforth | [UAT-06](https://github.com/JeffMerry/reg-me-up/tree/main/docs/evidence/final/reg-me-up-uat/UAT-06) |
 
-## Caption format for final deployed figures
+New image URLs are prepared on `main` for the documentation merge. Tested-version metadata and omitted manual checks are recorded once in the UAT pack.
 
-Record an actual figure number, feature/AC, role, synthetic record IDs, preconditions, brief steps, expected/actual and source commit/Cloud Run revision/time. Distinguish before/after deployment, browser refresh, new process and real redeploy. Keep passwords/session cookies/private connection values outside every crop.
+Supplemental Report API denial: [UAT-04/06.png](https://raw.githubusercontent.com/JeffMerry/reg-me-up/main/docs/evidence/final/reg-me-up-uat/UAT-04/06.png) shows the request URL, HTTP403 and `FORBIDDEN / Access denied.`
 
-Current selected screenshots are useful product/QA evidence, but cannot fill the still-open final deployed version, rule-rejection/API-denial demonstration or cloud retention fields in [handoff](handoff.md). A screenshot with only a success message is not sufficient when the required claim is persistence or backend authorization.
+## Automated demonstrations
+
+| ID | What was checked | Result / source |
+|---|---|---|
+| FP01 | Real-DB register/cancel/re-register/check-in/report at 320/390/1440 | 3 Final journey cases PASS; [test](https://github.com/JeffMerry/reg-me-up/blob/main/e2e/final-acceptance.spec.ts) |
+| FP02 | Repeated histories: distinct people, saved timestamp, pagination/snapshot | F08 9 integration tests PASS; [test cards](test-excerpts.md) |
+| FP03 | Role/owner/DTO and unchanged records | F08 access case PASS; [test cards](test-excerpts.md) |
+| FP04 | Manage menu, focus, layout and status feedback | 9 UI cases PASS, mocked APIs; [test](https://github.com/JeffMerry/reg-me-up/blob/main/e2e/f-10.spec.ts) |
+| FP05 | Capacity61, last-seat race, cutoff and ineligible check-in | Feature assertions PASS in release CI; [verification](verification.md) |
+
+## Selected existing renders
+
+| Figure | Main URL | Provenance |
+|---|---|---|
+| FP01 report | [1440px](https://raw.githubusercontent.com/JeffMerry/reg-me-up/main/docs/evidence/final/automated-qa/final-report-1440.png) | Earlier local guarded-DB journey; screenshot SHA not recorded |
+| FP04 menu | [320px](https://raw.githubusercontent.com/JeffMerry/reg-me-up/main/docs/evidence/final/automated-qa/f10-actions-320.png) | Built UI with mocked API fixture |
+| Release pipeline | [Summary](https://raw.githubusercontent.com/JeffMerry/reg-me-up/main/docs/evidence/final/image(20261203-033105).png) | Main614fc2d / run 46932263482 |
+| Cloud Run | [Revision](https://raw.githubusercontent.com/JeffMerry/reg-me-up/main/docs/evidence/final/image(20261203-033115).png) | regmeup-00011-6gs, traffic 100% |
+
+Report figures use image → Figure caption → Source. Retention after a real cloud operation remains in [handoff](handoff.md).

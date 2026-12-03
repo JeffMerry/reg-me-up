@@ -2,11 +2,15 @@
 
 An event registration system for university training sessions and workshops, developed for CPE334 Software Engineering.
 
+Current release: PR81/main614fc2d, Deploy demo46932263482, Cloud Run regmeup-00011-6gs. CI:93 unit /137 integration /112 browser PASS. F01–F10 and SYS01 are integrated; manual UAT:6 cases/30 actions PASS within the recorded scope. See [Final handoff](docs/final/handoff.md) for tested-version metadata, remaining retention evidence and submission artifacts.
+
+## Earlier feature checkpoints
+
 Sprint 2 F-05 adds own-registration cancellation and retained history. Apply the additive `20261126000000_registration_cancellation` migration with the normal `db:migrate` command before running this code. Existing ACTIVE rows remain valid; own list/detail responses now include `cancelledAt` (null for ACTIVE) and CANCELLED history. Public availability and Organizer totals continue to count ACTIVE only. See [F-05 evidence and integration limits](docs/sprints/sprint-2/f-05-evidence.md).
 
 The F-06 candidate adds Organizer Edit Event, owner GET/PATCH, explicit capacity1–60 with ACTIVE-count checks, management version conflicts and optional registration deadline. Apply `20261127000000_registration_deadline` with `db:migrate` before startup; old events retain null deadline, meaning registration closes at startsAt. Public/nested event DTOs add nullable `registrationDeadline` and `effectiveRegistrationCutoff`; private version is only in owner edit DTO. This migration does not change legacy capacities. [F-06 evidence](docs/sprints/sprint-2/f-06-evidence.md) records tests and the remaining F-09 Instructor overlap/assignment integration requirement.
 
-This branch provides the project foundation, F-01 identity/login, and F-02 event publication/discovery work. Registration remains F-03. See the [documentation index](docs/README.md), [SYS-01 contract](docs/sprints/sprint-1/sys-01.md), and [UI baseline](docs/ui-spec.md).
+The foundation checkpoint introduced F-01 identity/login and F-02 publication/discovery; later feature contracts and current completion are indexed below. See the [documentation index](docs/README.md), [SYS-01 contract](docs/sprints/sprint-1/sys-01.md), and [UI baseline](docs/ui-spec.md).
 
 ## Prerequisites
 
@@ -93,7 +97,7 @@ The frontend is available at `http://localhost:5173`, and Vite proxies `/api` to
 
 `/api/ready` performs the same database availability check and returns 200 or 503 without exposing connection errors. It is intended for deployment readiness checks.
 
-For a production deployment behind exactly one trusted HTTPS-terminating proxy, set `TRUST_PROXY_HOPS=1`; leave it unset for local use and deployments without that trusted proxy. Enable it only when direct access to the application is restricted and the proxy controls forwarded protocol headers. Production uses Secure session cookies. Set `APP_ORIGIN` to the exact public browser origin and provide a unique `SESSION_SECRET` and database connection using the deployment's secret management. These settings have not yet been verified on Cloud Run.
+For a production deployment behind exactly one trusted HTTPS-terminating proxy, set `TRUST_PROXY_HOPS=1`; leave it unset for local use and deployments without that trusted proxy. Enable it only when direct access to the application is restricted and the proxy controls forwarded protocol headers. Production uses Secure session cookies. Set `APP_ORIGIN` to the exact public browser origin and provide a unique `SESSION_SECRET` and database connection using the deployment's secret management. The current Cloud Run pipeline/revision and manual UAT are recorded in the Final handoff.
 
 The synthetic seed deliberately refuses `NODE_ENV=production`. A separate, explicit `npm run db:provision-demo` command is available for a **dedicated course demo/UAT database only**, never a database containing real users. After migration and teammate review, an authorized operator must provide `DATABASE_URL`, the actual database name in `DEMO_EXPECTED_DATABASE`, `ALLOW_DEMO_PROVISION=1`, and all three password values: `DEMO_PARTICIPANT_PASSWORD`, `DEMO_ORGANIZER_PASSWORD`, and `DEMO_INSTRUCTOR_PASSWORD`. Each must be 16–1024 UTF-8 bytes, and all three values must differ from one another; a missing, out-of-range, or duplicate password rejects provisioning before any account is created. Supply secrets through an appropriate secure mechanism such as Secret Manager; do not place them in files, command history, logs, screenshots, PRs or chat. The operator must verify the project, database and backup before execution: checking the database name is a safeguard, not proof that the target is a safe demo environment.
 
@@ -136,7 +140,7 @@ Integration tests refuse to run if a URL is missing or the database identity or 
 
 ## Verification scope
 
-The [Final delivery package](docs/final/README.md) is the current engineering handoff for integrated F01-F10: complete requirement mapping, feature completion, verified CI/review history, actual test excerpts, Product DoD and reproducible release setup. It distinguishes reviewed staging from the still-pending Final main deployment, independent UAT and human submission. Historical Sprint/lab evidence below retains its original version context.
+The [Final delivery package](docs/final/README.md) is the current engineering handoff for integrated F01-F10: complete requirement mapping, feature completion, verified CI/review history, actual test excerpts, Product DoD and reproducible release setup. It records the deployed main release and scoped independent UAT, alongside the remaining cloud-retention, UAT-version/final-decision and human-submission evidence. Historical Sprint/lab evidence below retains its original version context.
 
 The [SYS-01 contract](docs/sprints/sprint-1/sys-01.md) defines the foundation criteria. [F-01 verification](docs/sprints/sprint-1/f-01-evidence.md) records identity checks and remaining gaps. These checks do not establish completion of F-02–F-04 or full-product TEST-13.
 

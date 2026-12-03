@@ -1,6 +1,6 @@
 # Self-contained Final PDF and joint demo manifest
 
-2 December 2026. Source requirement checked against the user-supplied6-page Final Delivery handout. This is the compilation manifest, not the finished PDF. Deadline13Dec2026 23:59 Asia/Bangkok. Final identity/UAT/deployed evidence must be filled before issuing the assessed artifact.
+Final PDF manifest. Deadline: 13 December 2026, 23:59 Asia/Bangkok. Release614fc2d and scoped UAT are recorded; PDF/video fields remain pending.
 
 ## Single-PDF assembly order
 
@@ -25,7 +25,7 @@ Include all content, retaining IDs and relevant shared design/setup context; a l
 
 ## Video run-of-show: planned, not recorded
 
-The handout says at most10 minutes on page2 but maximum4 minutes in Part E/page4. Use a conservative **at most4-minute** plan until clarified; do not claim instructor clarification has happened.
+Plan: at most 4 minutes, satisfying the shorter limit in §3.5.
 
 | Planned segment | Actual demonstration to record |
 |---|---|
@@ -35,8 +35,8 @@ The handout says at most10 minutes on page2 but maximum4 minutes in Part E/page4
 | 2:35-3:25 | Backend forbidden-role/ownership rejection and retrieval of saved records on named deployed version |
 | 3:25-3:55 | Both students explain completion, real test/UAT result and known limitations |
 
-These are proposed timing allocations, not timestamps in an existing video. Actual recording may need pre-created safe fixtures because a live event's cancellation/check-in windows differ. Explain those real conditions without a production clock hook, reset or fabricated transition.
+Planned times only; replace with actual timestamps after recording. Prepare fixtures for the real cancellation/check-in windows.
 
 ## Final artifact checks
 
-Render the complete PDF and inspect every page: readable screenshots/logs/code/tables at normal size, working internal references, correct fonts/page breaks and no clipped Thai/English text. Verify all31 requirement rows and all feature contracts are embedded, source/deployment/video identities agree, no password/token/secret is visible, both students cross-check contributions, and unresolved failures/gaps remain explicit. Calculate PDF hash only after final bytes, store separately, then record human LEB2 receipt. No fixed page limit is specified by the handout.
+Check PDF readability, links/pages, all 31 requirements and full appendices. Confirm source/deployment/video identities, compute the final-file hash and record the LEB2 receipt.

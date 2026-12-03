@@ -1,17 +1,17 @@
 # Product Definition of Done, defects and debt
 
-2 December 2026. Reviewed implementation is integrated at `7d735ec`; C78 evidence is defined in [verification](verification.md). Product completion is assessed against the full baseline, not merely closed Issues.
+Updated 3 December 2026. Main614fc2d; release CI 93/137/112 and deployment PASS. Manual UAT: 6 cases / 30 actions PASS; remaining evidence in handoff.
 
 | Gate | Evidence / current outcome | Status / owner |
 |---|---|---|
-| Agreed FR/BR scope implemented | F01-F10 and SYS01 [completion](completion.md); all11 FR/13 BR accounted for in [matrix](traceability.md) | IMPLEMENTED/AUTOMATED PASS; independent acceptance still pending |
-| Meaningful enabled automated tests | C78:93 unit/137 integration/112 browser; migration/typecheck/build/Docker SUCCESS; actual excerpts/TDD retained | PASS for named candidate; #75 final release candidate must be identified/checked |
-| Different teammate review and integration | PR77 THN4 approval; PR78 JeffMerry approval on latest runtime head; staging merges verified | PASS implementation gates; docs #74 and main release #75 remain pending |
-| Independent UAT and affected retests | [Unfilled tester/release/result register](handoff.md); developer/peer review is not independent acceptance | NOT RUN; THN4 coordinates, independent tester performs |
-| Final main release | Observed main is historical D2 `c5a6b1d`; Final staging not yet released | INCOMPLETE #75 / THN4, JeffMerry reviewer |
-| Same-version GCP pipeline deployment | No Final run/image/revision/traffic result supplied | NOT RUN #75 |
+| Agreed FR/BR scope implemented | F01-F10 and SYS01 [completion](completion.md); all 11 FR/13 BR accounted for in [matrix](traceability.md) | IMPLEMENTED/AUTOMATED PASS; independent acceptance still pending |
+| Meaningful enabled automated tests | R81:93 unit/137 integration/112 browser; migration/typecheck/build/Docker SUCCESS; actual excerpts/TDD retained | PASS main614fc2d / run 46932263482 |
+| Different teammate review and integration | PR77–79 and PR81 approved and merged; reviewers recorded in review chains | PASS; final artifact review remains under #74 |
+| Independent UAT and affected retests | [Execution pack](uat-case-pack.md): 6 cases / 30 actions PASS within reduced screenshot-based scope; [acceptance register](handoff.md) | Manual scoped checks PASS; exact tested version, final independent acceptance and any defect-fix retest remain separate/pending |
+| Final main release | PR81/main614fc2d; THN4 author, JeffMerry approval before merge | PASS |
+| Same-version GCP pipeline deployment | run 46932263482; migration SUCCESS; regmeup-00011-6gs, traffic 100%; public smoke PASS | PASS |
 | Durable data after real restart/redeploy | C78 app-process checks PASS; final cloud before/after IDs absent | CLOUD NOT RUN #75; browser reload is insufficient |
-| Full final engineering documents | Current #74 candidate, complete contracts/AC/STS linked for PDF embedding; root statuses reconciled | READY FOR PEER REVIEW, not yet accepted #74 |
+| Full final engineering documents | Full SRS/inventory/SDS/contracts/AC/STS retained; PR79 approved; current UAT documentation is a follow-up | Current follow-up ready for review; final PDF check pending |
 | Self-contained PDF and internal references | [Manifest](report-outline.md); final pages/font/readability checks require compiled final artifact | NOT BUILT #74 |
 | Joint demo/YouTube access | Actual final deployed version must be presented by both students together | NOT RECORDED #74 |
 | Immutable submitted identity and receipt | [Submission fields](handoff.md); final PDF hash computed only after final bytes | NOT SUBMITTED #74 |
@@ -25,10 +25,10 @@
 | FD03 / resolved usability | Fresh registration detail/list refresh could steal focus or temporarily remove the return target | `dc0b508` keeps initial focus keyed to registration ID; `ead682c` updates the mounted list row after detail read; C78 including delayed-detail/focus/F10 cases PASS | Resolved automated scope; human accessibility acceptance pending |
 | FD04 / conditional data-quality anomaly | Legacy multiple attendance rows for one person can conflict with immutable current lifecycle | F08 counts person once, earliest persisted timestamp, no history rewrite; synthetic contradictory fixture passes | No production occurrence established. If found, record affected IDs/version and obtain reviewed remediation; do not silently delete history |
 | FD05 / documentation follow-up | PR78 description remained plan-only while implementation/CI were complete; root docs still called F08 contract-only | #74 reconciles current repository docs/identities; historical review records unchanged | Current docs need THN4 review; no runtime blocker inferred |
-| FG01 / acceptance gap | No independent tester/version/expected/actual supplied | Cannot be resolved by developer automation or a closed Issue73 | OPEN; track explicitly in #74/#75 handoff |
-| FG02 / release gap | Final source not yet on main/deployed; no actual cloud retention result | Requires #75 pipeline and real before/after retrieval | OPEN; blocks Final readiness |
+| FG01 / acceptance gap | Tester names and scoped expected/actual results supplied; tested SHA/revision and final release acceptance not supplied | Manual UAT PASS within revised scope; no inference of full AC/accessibility coverage | OPEN for remaining metadata/final acceptance; see execution pack and handoff |
+| FG02 / retention gap | Main614fc2d is deployed; cloud before/after retention still absent | Collect same record IDs around a real restart/redeploy | OPEN #75 |
 
-No open critical runtime defect is established by the inspected candidate evidence. This is not a claim that no undiscovered defect exists; new findings need severity, impact, owner, fix/retest version and accepted disposition. Required unperformed UAT/release work is an acceptance gap, not technical debt.
+Remaining evidence: UAT version/final decision, cloud retention, final PDF/video and submission receipt.
 
 ## Technical debt and known limits
 
