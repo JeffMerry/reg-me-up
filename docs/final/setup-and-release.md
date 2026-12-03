@@ -1,10 +1,10 @@
 # Reproduction summary and release handoff
 
-2 December 2026. Procedure for the reviewed source; this document does not execute a deployment. Detailed commands remain in [root README](../../../README.md), [browser README](../../../e2e/README.md), [deployment guide](../../labs/lab-05/deployment.md), [.github/workflows/deploy.yml](../../../.github/workflows/deploy.yml) and [deploy/deploy.sh](../../../deploy/deploy.sh).
+2 December 2026. Procedure for the reviewed source; this document does not execute a deployment. Detailed commands remain in [root README](../../README.md), [browser README](../../e2e/README.md), [deployment guide](../labs/lab-05/deployment.md), [.github/workflows/deploy.yml](../../.github/workflows/deploy.yml) and [deploy/deploy.sh](../../deploy/deploy.sh).
 
 ## Toolchain and configuration
 
-Node22.23.4/npm10.9.9, PostgreSQL17.11, npm workspaces/committed lockfile, Prisma7.10.1, Docker Linux engine/Compose and Playwright Chromium. Exact library versions are in package manifests/lockfile and [dependency baseline](../../dependency-versions.md), not guessed from installed PATH. CI uses Ubuntu24.04. Windows local helpers invoke PowerShell; Unix CI uses the explicit prepared-environment commands.
+Node22.23.4/npm10.9.9, PostgreSQL17.11, npm workspaces/committed lockfile, Prisma7.10.1, Docker Linux engine/Compose and Playwright Chromium. Exact library versions are in package manifests/lockfile and [dependency baseline](../dependency-versions.md), not guessed from installed PATH. CI uses Ubuntu24.04. Windows local helpers invoke PowerShell; Unix CI uses the explicit prepared-environment commands.
 
 | Name | Purpose / safe example |
 |---|---|

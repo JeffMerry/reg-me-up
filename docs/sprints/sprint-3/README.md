@@ -1,6 +1,6 @@
 # Sprint 3 contracts and Deliverable 2 checkpoint
 
-Current Final update2Dec2026: F07 and F08 are implemented; F08 PR77 and QA/F10 PR78 have peer approval and staging integration through7d735ec. [Final package](../final/README.md), [current traceability](../final/traceability.md) and [CI provenance](../final/verification.md) supersede NOT STARTED/pending implementation claims in the historical D2 snapshot below. Independent UAT and Final main/deployment remain open; current owners follow [Final plan](../final/plan.md).
+Current Final update2Dec2026: F07 and F08 are implemented; F08 PR77 and QA/F10 PR78 have peer approval and staging integration through7d735ec. [Final package](../../final/README.md), [current traceability](../../final/traceability.md) and [CI provenance](../../final/verification.md) supersede NOT STARTED/pending implementation claims in the historical D2 snapshot below. Independent UAT and Final main/deployment remain open; current owners follow [Final plan](../../final/plan.md).
 
 27 November 2026 (Asia/Bangkok). Refs #44/#45. Owner of remaining implementation/migrations/tests/integration/release evidence: Kittithat Disthanakornkun (JeffMerry). Peer reviewer: Thanatip Nitinantakul (THN4). **Contracts approved/merged in #67. F07 is implemented and locally tested at `0faf42a`, pending feature CI/peer review/merge; F08 implementation remains NOT STARTED.** [F07 actual evidence](f-07-evidence.md) supersedes earlier planned statements for its exact automated selections. Historical F09 work remains credited to THN4.
 

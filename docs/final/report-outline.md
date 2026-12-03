@@ -9,7 +9,7 @@
 | Cover and navigation | Both names/IDs, theme, one repository URL, immutable submitted main/tag, deployed URL/revision; contents table mapping A-E to real pages/IDs | Populate after release; page numbers computed from final rendered PDF, never guessed |
 | A /35 points | Full [feature completion](completion.md) and captioned [program evidence](program-evidence.md), including saved data, meaningful rejection and direct backend role/ownership evidence on final deployed version | Add actual roles/IDs/preconditions/steps/expected/actual/commit/revision; distinguish mocked UI from real DB/deployed evidence |
 | B /15 | [Two chains](review-chains.md) from Sprint2 and3, concise all-sprint history, [both contributions/AI use](contributions.md) once | Preserve actual review states/times, branch/author/reviewer, staging and main release history |
-| C /20 | Full [SRS](../../srs.md), [inventory](../../features.md), [System SDS](../../system-sds.md), [UI specification](../../ui-spec.md), contracts/AC/STS below and [31-row final matrix](traceability.md) | Full documents inside this PDF; use appendices/internal page references rather than external specification links |
+| C /20 | Full [SRS](../srs.md), [inventory](../features.md), [System SDS](../system-sds.md), [UI specification](../ui-spec.md), contracts/AC/STS below and [31-row final matrix](traceability.md) | Full documents inside this PDF; use appendices/internal page references rather than external specification links |
 | D /20 | [Verification](verification.md), two [actual test excerpts](test-excerpts.md) with setup/results, [DoD/defects/debt](product-dod.md), completed independent UAT/retests, actual release/deploy/durability and [setup summary](setup-and-release.md) | Required cases stay enabled; actual final counts/failures/skips/versions; reproducible config examples contain no real secrets |
 | E /10 | Video title/YouTube access, exact demonstrated release, timestamp index; [handoff](handoff.md) supplies real values | Both students present the actual final running product together; verify anyone with link can watch |
 
@@ -17,11 +17,11 @@
 
 Include all content, retaining IDs and relevant shared design/setup context; a link to these files alone is insufficient.
 
-- Sprint1: [SYS01](../sprint-1/sys-01.md), [F01](../sprint-1/f-01.md), [F02](../sprint-1/f-02.md), [F03](../sprint-1/f-03.md), [F04](../sprint-1/f-04.md), [STS](../sprint-1/sts.md).
-- Sprint2: [confirmed decisions](../sprint-2/decisions.md), [shared system design](../sprint-2/system-design.md), [F05](../sprint-2/f-05.md), [F06](../sprint-2/f-06.md), [F09](../sprint-2/f-09.md), [STS](../sprint-2/sts.md).
-- Sprint3: [confirmed Q09](../sprint-3/README.md), [F07](../sprint-3/f-07.md), [F08](../sprint-3/f-08.md), [STS](../sprint-3/sts.md).
-- Final UI: [F10 refinement contract/checklist](../f-10-ui-refinement.md), relevant [QA/UAT actual outcomes](../sprint-3/final-qa-uat.md); full required assessed material replaces stale historical statuses through the current package, not silent deletion.
-- Design/source supplements: [current Prisma schema](../../../server/prisma/schema.prisma), six migration identities, [dependencies](../../dependency-versions.md) and setup/configuration summary. Put large technical detail in the same PDF appendix and link to its pages.
+- Sprint1: [SYS01](../sprints/sprint-1/sys-01.md), [F01](../sprints/sprint-1/f-01.md), [F02](../sprints/sprint-1/f-02.md), [F03](../sprints/sprint-1/f-03.md), [F04](../sprints/sprint-1/f-04.md), [STS](../sprints/sprint-1/sts.md).
+- Sprint2: [confirmed decisions](../sprints/sprint-2/decisions.md), [shared system design](../sprints/sprint-2/system-design.md), [F05](../sprints/sprint-2/f-05.md), [F06](../sprints/sprint-2/f-06.md), [F09](../sprints/sprint-2/f-09.md), [STS](../sprints/sprint-2/sts.md).
+- Sprint3: [confirmed Q09](../sprints/sprint-3/README.md), [F07](../sprints/sprint-3/f-07.md), [F08](../sprints/sprint-3/f-08.md), [STS](../sprints/sprint-3/sts.md).
+- Final UI: [F10 refinement contract/checklist](../sprints/f-10-ui-refinement.md), relevant [QA/UAT actual outcomes](../sprints/sprint-3/final-qa-uat.md); full required assessed material replaces stale historical statuses through the current package, not silent deletion.
+- Design/source supplements: [current Prisma schema](../../server/prisma/schema.prisma), six migration identities, [dependencies](../dependency-versions.md) and setup/configuration summary. Put large technical detail in the same PDF appendix and link to its pages.
 
 ## Video run-of-show: planned, not recorded
 

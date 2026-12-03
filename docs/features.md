@@ -1,6 +1,6 @@
 # RegMeUp — Feature inventory
 
-Version0.9 — 2Dec2026. F01-F10 and SYS01 are implemented into reviewed staging7d735ec. F08 PR77 and QA/F10 PR78 have cross-review and passing CI; latest runtime head ead682c has93 unit/137 integration/112 browser plus build/Docker. [Final completion/status](sprints/final/completion.md), [requirements matrix](sprints/final/traceability.md) and [CI identity](sprints/final/verification.md) distinguish automated candidate PASS from still-incomplete independent UAT, final main/deploy and PDF/submission. Final owners: JeffMerry #72/#74, THN4 #73/#75, with cross-review. Historical contributions/revision rows remain unchanged.
+Version0.9 — 2Dec2026. F01-F10 and SYS01 are implemented into reviewed staging7d735ec. F08 PR77 and QA/F10 PR78 have cross-review and passing CI; latest runtime head ead682c has93 unit/137 integration/112 browser plus build/Docker. [Final completion/status](final/completion.md), [requirements matrix](final/traceability.md) and [CI identity](final/verification.md) distinguish automated candidate PASS from still-incomplete independent UAT, final main/deploy and PDF/submission. Final owners: JeffMerry #72/#74, THN4 #73/#75, with cross-review. Historical contributions/revision rows remain unchanged.
 
 Requirements: [SRS](srs.md). Detailed design: [System SDS](system-sds.md). Verification mapping: [Traceability](traceability.md). Sprint outcomes: [Plan](sprints/plan.md).
 

@@ -5,7 +5,7 @@
 | Stage | Sprint2 F05 cancellation | Sprint3 F08 report |
 |---|---|---|
 | Issue / author | [#41](https://github.com/JeffMerry/reg-me-up/issues/41), JeffMerry | [#72](https://github.com/JeffMerry/reg-me-up/issues/72), JeffMerry |
-| Contract before code | Sprint2 planning PR51 and confirmed Q05; [review history](../sprint-2/review-record.md) | Contract0.1 PR67; clarification [THN4 COMMENTED6128142964](https://github.com/JeffMerry/reg-me-up/pull/77#pullrequestreview-6128142964),1Dec09:07:35, authorizes implementation without final approval |
+| Contract before code | Sprint2 planning PR51 and confirmed Q05; [review history](../sprints/sprint-2/review-record.md) | Contract0.1 PR67; clarification [THN4 COMMENTED6128142964](https://github.com/JeffMerry/reg-me-up/pull/77#pullrequestreview-6128142964),1Dec09:07:35, authorizes implementation without final approval |
 | Branch / target | `feature/f-05-cancellation` to `sprint/02-staging` | `feature/f-08-report` to `sprint/03-staging` |
 | PR | [#57](https://github.com/JeffMerry/reg-me-up/pull/57) | [#77](https://github.com/JeffMerry/reg-me-up/pull/77); PR76 closed during rename, not merged |
 | Meaningful RED/GREEN | `4688652ee285bae4d34cc086f86770c9c1d6487d` to `60423732af75b4155aff13553ff3f57fe5e262ac`; persisted own cancellation ACTIVE vs CANCELLED | `06fc198` to `27e10b92af63e57e5bbed7a711289395e78236de`; histories incorrectly cancelled4 vs1 person |

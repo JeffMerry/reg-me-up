@@ -21,7 +21,7 @@ A local Git comparison found no difference between the reviewed head and staging
 |---|---|---|
 | A: working product | [Feature completion](completion.md), [program evidence register](program-evidence.md) | Automated evidence recorded; final deployed demonstrations pending |
 | B: engineering process | [Two cross-sprint review chains](review-chains.md), [contributions and AI use](contributions.md) | Verified PR/review history; Final release link pending |
-| C: complete requirements/design | [SRS](../../srs.md), [inventory](../../features.md), [System SDS](../../system-sds.md), [full requirement matrix](traceability.md), all contracts/AC/STS in the [report manifest](report-outline.md) | Updated current status, retained baseline IDs; THN4 review pending |
+| C: complete requirements/design | [SRS](../srs.md), [inventory](../features.md), [System SDS](../system-sds.md), [full requirement matrix](traceability.md), all contracts/AC/STS in the [report manifest](report-outline.md) | Updated current status, retained baseline IDs; THN4 review pending |
 | D: QA and DoD | [Verification and CI](verification.md), [actual test excerpts](test-excerpts.md), [Product DoD/defects/debt](product-dod.md), [setup/release handoff](setup-and-release.md), [UAT/release/submission record](handoff.md) | Automated candidate verification exists; independent UAT and actual release/redeploy pending |
 | E: video | [Report/video plan](report-outline.md), final fields in [handoff](handoff.md) | Actual recording, YouTube access and timestamps pending |
 
@@ -34,4 +34,4 @@ The Final handout requires one self-contained PDF with full SRS/inventory/SDS/co
 3. THN4 completes #75: reviewed main release, passing exact-release CI, pipeline deployment and before/after durable-record checks. JeffMerry reviews the release.
 4. Update the identity/result fields and traceability from those real outcomes; compile the single PDF, record the joint demo, verify access and submit. Keep #74 open until the human submission receipt exists.
 
-[Final plan](plan.md) retains dates/ownership. Earlier [D2 evidence](../deliverable-2/evidence-index.md) remains historical and is not relabeled as Final acceptance.
+[Final plan](plan.md) retains dates/ownership. Earlier [D2 evidence](../sprints/deliverable-2/evidence-index.md) remains historical and is not relabeled as Final acceptance.

@@ -47,7 +47,7 @@ Command for the prepared guarded environment:
 npm exec --workspace server -- vitest run tests/integration/reports.test.ts -t "counts distinct people"
 ```
 
-Actual TDD history: RED `06fc198` deliberately retained registration-level grouping in a working authenticated route; HTTP200 but cancelled4 instead of1 (1 failed/4 skipped). GREEN `27e10b9` groups by participant, preserves histories and passes the same selected assertion. The [original RED output](../../evidence/f08/red.log), [9-case GREEN output](../../evidence/f08/green.log) and [original feature provenance](../sprint-3/f-08-evidence.md) retain dates/counts/limits. C78 re-executes the whole reports suite within137 integration PASS. The intermediate RED scaffold was never presented as a released product.
+Actual TDD history: RED `06fc198` deliberately retained registration-level grouping in a working authenticated route; HTTP200 but cancelled4 instead of1 (1 failed/4 skipped). GREEN `27e10b9` groups by participant, preserves histories and passes the same selected assertion. The [original RED output](../evidence/f08/red.log), [9-case GREEN output](../evidence/f08/green.log) and [original feature provenance](../sprints/sprint-3/f-08-evidence.md) retain dates/counts/limits. C78 re-executes the whole reports suite within137 integration PASS. The intermediate RED scaffold was never presented as a released product.
 
 ## Access restriction: real HTTP roles/owner/DTO and no writes
 

@@ -136,7 +136,7 @@ Integration tests refuse to run if a URL is missing or the database identity or 
 
 ## Verification scope
 
-The [Final delivery package](docs/sprints/final/README.md) is the current engineering handoff for integrated F01-F10: complete requirement mapping, feature completion, verified CI/review history, actual test excerpts, Product DoD and reproducible release setup. It distinguishes reviewed staging from the still-pending Final main deployment, independent UAT and human submission. Historical Sprint/lab evidence below retains its original version context.
+The [Final delivery package](docs/final/README.md) is the current engineering handoff for integrated F01-F10: complete requirement mapping, feature completion, verified CI/review history, actual test excerpts, Product DoD and reproducible release setup. It distinguishes reviewed staging from the still-pending Final main deployment, independent UAT and human submission. Historical Sprint/lab evidence below retains its original version context.
 
 The [SYS-01 contract](docs/sprints/sprint-1/sys-01.md) defines the foundation criteria. [F-01 verification](docs/sprints/sprint-1/f-01-evidence.md) records identity checks and remaining gaps. These checks do not establish completion of F-02–F-04 or full-product TEST-13.
 

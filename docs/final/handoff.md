@@ -16,7 +16,7 @@
 | Defect ID/severity/disposition/fix SHA | Assign owning feature and accepted action for each actual finding | PENDING FINDINGS |
 | Independent retest/date/version/result | Affected journeys repeated after accepted fixes | NOT RUN |
 
-The [existing QA UAT scenarios](../sprint-3/final-qa-uat.md#uat-scenario-checklist) are the starting checklist. No new product policy is created by this record. Keep the original tester report as evidence when received.
+The [existing QA UAT scenarios](../sprints/sprint-3/final-qa-uat.md#uat-scenario-checklist) are the starting checklist. No new product policy is created by this record. Keep the original tester report as evidence when received.
 
 ## Release and deployment identity
 

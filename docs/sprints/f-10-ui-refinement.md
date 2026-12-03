@@ -1,6 +1,6 @@
 # F-10 — cross-feature UI refinement plan
 
-Current integration2Dec2026: PR78 implementation was [approved by JeffMerry](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6152288871) on runtime headead682c and merged as7d735ec. [CI46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650) passes93 unit/137 integration/112 browser plus build/Docker. Earlier CI51/pending-review entries retain their checkpoint dates. Independent UAT is still NOT RUN; actual readiness is in the [Final Product DoD](final/product-dod.md).
+Current integration2Dec2026: PR78 implementation was [approved by JeffMerry](https://github.com/JeffMerry/reg-me-up/pull/78#pullrequestreview-6152288871) on runtime headead682c and merged as7d735ec. [CI46893793650](https://github.com/JeffMerry/reg-me-up/actions/runs/46893793650) passes93 unit/137 integration/112 browser plus build/Docker. Earlier CI51/pending-review entries retain their checkpoint dates. Independent UAT is still NOT RUN; actual readiness is in the [Final Product DoD](../final/product-dod.md).
 
 | Item | Value |
 |---|---|

@@ -1,12 +1,12 @@
 # Final candidate requirement-to-verification matrix
 
-Version0.1 / 2 December 2026. All **11 FR,13 BR,7 NFR** from [SRS](../../srs.md) are retained. Responsibility denotes feature ownership, not sole human authorship; see [contributions](contributions.md). Planned AC/test identifiers retain their original spelling in the linked Sprint STS. No new performance SLA or coverage percentage is introduced.
+Version0.1 / 2 December 2026. All **11 FR,13 BR,7 NFR** from [SRS](../srs.md) are retained. Responsibility denotes feature ownership, not sole human authorship; see [contributions](contributions.md). Planned AC/test identifiers retain their original spelling in the linked Sprint STS. No new performance SLA or coverage percentage is introduced.
 
 ## Result and identity convention
 
 `C78` = [CI46893793650](verification.md), reviewed head `ead682c7c77fcddbbbf14e59b543e474c7281efc`, actual test-merge checkout `a5d92337a3c37254a34c17abd69916f8723b9449`; unit93/integration137/browser112 PASS. `I/` = `server/tests/integration/`; `U/` = `server/tests/unit/`; `E/` = `e2e/`. Files/test descriptions below identify executed selections, not a proof of every possible input. `FINAL INCOMPLETE` means final release/deployed/UAT acceptance has not been supplied even when automated candidate checks pass.
 
-Planned IDs: [Sprint1 STS](../sprint-1/sts.md), [Sprint2 STS](../sprint-2/sts.md), [Sprint3 STS](../sprint-3/sts.md). Final assessed main/tag is PENDING #75, to be entered in [handoff](handoff.md) and compared with actual verification results. Do not relabel C78 as that future version.
+Planned IDs: [Sprint1 STS](../sprints/sprint-1/sts.md), [Sprint2 STS](../sprints/sprint-2/sts.md), [Sprint3 STS](../sprints/sprint-3/sts.md). Final assessed main/tag is PENDING #75, to be entered in [handoff](handoff.md) and compared with actual verification results. Do not relabel C78 as that future version.
 
 ## Functional requirements
 

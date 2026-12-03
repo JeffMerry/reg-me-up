@@ -55,7 +55,7 @@ for (const width of [320, 390, 1440]) {
     const first = panel.getByRole('link', { name: 'View registrations', exact: true });
     await expect(first).toBeFocused();
     for (const [path, name] of [['registrations', 'View registrations'], ['check-ins', 'Check-in'], ['report', 'Attendance report'], ['edit', 'Edit event'], ['instructor', 'Manage Instructor']]) await expect(panel.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/organizer/events/${eventId}/${path}`);
-    await page.screenshot({ path: `docs/evidence/final-qa/f10-actions-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `docs/evidence/final/automated-qa/f10-actions-${width}.png`, fullPage: true });
     await page.keyboard.press('ArrowDown'); await expect(panel.getByRole('link', { name: 'Check-in', exact: true })).toBeFocused();
     await page.keyboard.press('End'); await expect(panel.getByRole('link', { name: 'Manage Instructor', exact: true })).toBeFocused();
     await page.keyboard.press('Home'); await expect(first).toBeFocused();
@@ -68,7 +68,7 @@ for (const width of [320, 390, 1440]) {
     const box = await page.getByRole('navigation', { name: 'Actions for Available workshop', exact: true }).boundingBox();
     expect(box).not.toBeNull(); expect(box!.x).toBeGreaterThanOrEqual(0); expect(box!.x + box!.width).toBeLessThanOrEqual(width); expect(box!.y).toBeGreaterThanOrEqual(0); expect(box!.y + box!.height).toBeLessThanOrEqual(900);
     await page.keyboard.press('Escape'); await fits(page);
-    await page.screenshot({ path: `docs/evidence/final-qa/f10-my-events-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `docs/evidence/final/automated-qa/f10-my-events-${width}.png`, fullPage: true });
   });
 
   test(`My Registrations cards, ticket and dialog focus at ${width}px`, async ({ page }) => {
@@ -84,7 +84,7 @@ for (const width of [320, 390, 1440]) {
     await expect(dialog).toBeVisible(); await expect(dialog.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
     await page.keyboard.press('Escape'); await expect(dialog).not.toBeVisible();
     await expect(card.getByRole('link', { name: title, exact: true })).toBeFocused();
-    await page.screenshot({ path: `docs/evidence/final-qa/f10-my-registrations-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `docs/evidence/final/automated-qa/f10-my-registrations-${width}.png`, fullPage: true });
   });
 }
 
@@ -106,7 +106,7 @@ test('Organizer event registrations table matches the My Events header and mobil
   await expect(table.locator('thead')).toHaveCSS('background-color', 'rgb(23, 23, 23)');
   await expect(table.getByRole('columnheader', { name: 'Registrant', exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(table.getByRole('cell', { name: 'UI fixture participant', exact: true })).toBeVisible();
-  await page.screenshot({ path: 'docs/evidence/final-qa/f10-organizer-registrations-1440.png', fullPage: true });
+  await page.screenshot({ path: 'docs/evidence/final/automated-qa/f10-organizer-registrations-1440.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 900 });
   await expect(table).toBeHidden(); await expect(page.getByRole('listitem').getByText('UI fixture participant', { exact: true })).toBeVisible(); await fits(page);
 });

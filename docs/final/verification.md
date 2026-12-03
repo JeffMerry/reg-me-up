@@ -30,7 +30,7 @@ Selected actual output from that job (ANSI styling removed; text/counts/times re
 
 ## Commands actually represented by CI
 
-The authoritative command sequence is [.github/workflows/ci-docker.yml](../../../.github/workflows/ci-docker.yml). CI installs the committed lockfile, prepares separate application/test databases and a test marker, and uses synthetic credentials. Do not copy CI private values into evidence.
+The authoritative command sequence is [.github/workflows/ci-docker.yml](../../.github/workflows/ci-docker.yml). CI installs the committed lockfile, prepares separate application/test databases and a test marker, and uses synthetic credentials. Do not copy CI private values into evidence.
 
 ```text
 npm ci
@@ -55,12 +55,12 @@ The comments summarize setup boundaries; see the workflow for its exact variable
 
 | Version | Actual result / purpose | Relationship to C78 |
 |---|---|---|
-| F05 RED `4688652` to GREEN `6042373` | Expected persisted CANCELLED, received ACTIVE on RED; same intended transition passes after implementation. [Source and original results](../sprint-2/f-05-evidence.md) | Sprint2 TDD history, not a new failing access test |
-| F08 RED `06fc198` to GREEN `27e10b9` | Working authenticated route/DB: cancelled4 instead of1 when grouping histories by registration; distinct-person grouping resolves it. [Actual retained output](../../evidence/f08/red.log), [feature evidence](../sprint-3/f-08-evidence.md) | Sprint3 domain TDD; deliberate intermediate scaffold, not a production defect |
+| F05 RED `4688652` to GREEN `6042373` | Expected persisted CANCELLED, received ACTIVE on RED; same intended transition passes after implementation. [Source and original results](../sprints/sprint-2/f-05-evidence.md) | Sprint2 TDD history, not a new failing access test |
+| F08 RED `06fc198` to GREEN `27e10b9` | Working authenticated route/DB: cancelled4 instead of1 when grouping histories by registration; distinct-person grouping resolves it. [Actual retained output](../evidence/f08/red.log), [feature evidence](../sprints/sprint-3/f-08-evidence.md) | Sprint3 domain TDD; deliberate intermediate scaffold, not a production defect |
 | PR77 `f9627bc`, CI46616548381 |93 unit/137 integration/100 browser and Docker PASS; THN4 approved before merge | F08 baseline before F10 |
 | PR78 `5c42de4`, CI46638283363 |100 browser PASS/3 FAIL because promised3px solid focus CSS was absent; three integrated cases failed before lifecycle assertions | Resolved by including CSS in `cb53461`; do not call that failed run integrated PASS |
 | PR78 `cb53461`, CI46639836344 |93/137/103 plus Docker PASS | Pre-F10 plan-review checkpoint |
 | PR78 `3037c87`, CI46690416638 |93/137/112 plus Docker PASS | F10 implementation checkpoint; superseded for latest runtime by C78's focus fix |
-| Developer terminal/agent attempts | Socket/seed-variable/date-fixture failures, user reruns and their exact limits retained in [QA register](../sprint-3/final-qa-uat.md) and F08 evidence | Neither hidden nor relabeled as CI/C78; local report did not embed an immutable SHA |
+| Developer terminal/agent attempts | Socket/seed-variable/date-fixture failures, user reruns and their exact limits retained in [QA register](../sprints/sprint-3/final-qa-uat.md) and F08 evidence | Neither hidden nor relabeled as CI/C78; local report did not embed an immutable SHA |
 
 Final assessed main/deploy/UAT verification remains **INCOMPLETE**. #75 must run the release candidate and supply source/run/image/revision plus retention results. This documentation PR must receive its own required checks; do not attribute C78's execution to a later docs commit or future main.

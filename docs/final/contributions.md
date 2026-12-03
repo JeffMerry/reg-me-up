@@ -1,6 +1,6 @@
 # Contributions and AI-use declaration
 
-2 December 2026. One contribution/declaration location for the Final PDF; refer to its page elsewhere. Team names/IDs follow the existing [SRS](../../srs.md). Contributions below are bounded by actual repository/PR records; commit authorship does not prove independent UAT or exclusive manual authorship.
+2 December 2026. One contribution/declaration location for the Final PDF; refer to its page elsewhere. Team names/IDs follow the existing [SRS](../srs.md). Contributions below are bounded by actual repository/PR records; commit authorship does not prove independent UAT or exclusive manual authorship.
 
 | Student / account | Verified work samples | Review / next responsibility |
 |---|---|---|

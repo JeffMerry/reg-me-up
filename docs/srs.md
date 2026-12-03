@@ -5,9 +5,9 @@
 | Version / date | 0.9 / 2026-12-02 (Asia/Bangkok); Final document candidate, baseline requirement IDs preserved |
 | Product | กิจกรรมอบรมและเวิร์กช็อปภายในมหาวิทยาลัย — CPE334 Topic 3 |
 | Baseline authority | บริบทที่ผู้ใช้ยืนยันและคำสั่งให้นำข้อเสนอทางเทคนิคลงเอกสาร |
-| Review / implementation | F01-F10 integrated through PR78/staging7d735ec; F08 PR77 approved by THN4, QA/F10 PR78 approved by JeffMerry. Latest reviewed runtime head ead682c passes93 unit/137 integration/112 browser plus build/Docker. [Final package](sprints/final/README.md); independent UAT and Final main/deploy/submission remain incomplete |
+| Review / implementation | F01-F10 integrated through PR78/staging7d735ec; F08 PR77 approved by THN4, QA/F10 PR78 approved by JeffMerry. Latest reviewed runtime head ead682c passes93 unit/137 integration/112 browser plus build/Docker. [Final package](final/README.md); independent UAT and Final main/deploy/submission remain incomplete |
 
-Current Final status2Dec2026: the [complete31-requirement result matrix](sprints/final/traceability.md), [feature completion](sprints/final/completion.md), [CI/version provenance](sprints/final/verification.md) and [Product DoD](sprints/final/product-dod.md) are the current result register. Historical D2 matrices remain unchanged under `sprints/deliverable-2/`. The next paragraph records the earlier policy/ownership checkpoint; its pending-review/allocation statements are historical. Current Final owners are JeffMerry for F08/docs and THN4 for QA/F10/release, with cross-review. No baseline requirement or approved Lab7 policy changes in this reconciliation.
+Current Final status2Dec2026: the [complete31-requirement result matrix](final/traceability.md), [feature completion](final/completion.md), [CI/version provenance](final/verification.md) and [Product DoD](final/product-dod.md) are the current result register. Historical D2 matrices remain unchanged under `sprints/deliverable-2/`. The next paragraph records the earlier policy/ownership checkpoint; its pending-review/allocation statements are historical. Current Final owners are JeffMerry for F08/docs and THN4 for QA/F10/release, with cross-review. No baseline requirement or approved Lab7 policy changes in this reconciliation.
 
 Sprint 2 Q-04–Q-08 and associated FR/BR, preserved BR-02–BR-04 and legacy capacity policy are CONFIRMED in [THN4 review6068033006](sprints/sprint-2/review-record.md) on26November2026 at10:10:04 Asia/Bangkok. The review state is COMMENTED, not APPROVED. Exact technical implementation still requires verification and this follow-up needs review before merge. See [decisions](sprints/sprint-2/decisions.md), [contracts](sprints/sprint-2/README.md), [shared design](sprints/sprint-2/system-design.md) and [named ownership matrix](sprints/sprint-2/review-record.md#ownership-matrix). Kittithat owns F-05/F-06/locks/integration; Thanatip owns F-09/schema/release evidence, with cross-review. This revision does not change peer-owned Lab7 BR-01/DEC-05. The supplied announcement waives Instructor/TA approval, not test/release evidence.
 
@@ -131,7 +131,7 @@ DEC-01–07 คงความหมายจาก R และคำยืน�
 | DEC-08 | เดิมเลือกไม่ใช้ ORM; `pg` + parameterized SQL + versioned SQL migrations | Historical decision, superseded by DEC-14 on 2026-11-10 |
 | DEC-09 | React/TypeScript/Vite + Tailwind, Express/TypeScript, PostgreSQL, Vitest/Playwright; backend เดียว | Proposal adopted for documentation; skills of both members not independently verified |
 | DEC-10 | PostgreSQL server sessions, Argon2id, absolute 8-hour login, CSRF/cookie protections, server logout invalidation | Proposal adopted; exact lifecycle in SDS/F-01 |
-| DEC-11 | READ COMMITTED + event row lock + unique active pair; duplicate before full; remaining derived from rows | Implemented and exercised in real PostgreSQL concurrency tests; [C78 scope](sprints/final/traceability.md); not a formal proof or throughput SLA |
+| DEC-11 | READ COMMITTED + event row lock + unique active pair; duplicate before full; remaining derived from rows | Implemented and exercised in real PostgreSQL concurrency tests; [C78 scope](final/traceability.md); not a formal proof or throughput SLA |
 | DEC-12 | REST/JSON, safe error policy, UTC API/DB instants + Asia/Bangkok UI, English UI copy, deterministic paginated lists | Proposal adopted; details in SDS |
 | DEC-13 | Bounded text fields, immediate publication, no automatic mutation retry/idempotency store, no start/end cutoff in Sprint 1 | Proposal adopted; cutoff is scope choice, not deadline policy for Sprint 2 |
 | DEC-14 | PostgreSQL + Prisma ORM/Prisma Migrate; parameterized SQL เฉพาะจุดที่ต้องใช้ เช่น event row lock; คง DEC-11 และ backend authorization | Implemented; Prisma7.10.1 and pinned Node/npm/PG install/migrate/build verified in C78; [current design](system-sds.md) |
@@ -153,7 +153,7 @@ Text limits ใน SDS เป็น technical design limits จาก proposal �
 | Q-08 | Instructor multi-role และ overlapping teaching events | CONFIRMED — single role, reject overlap, adjacent allowed |
 | Q-09 | Check-in window/corrections และ report counting | CONFIRMED; contracts reviewed in PR67/77, F07/F08 implemented and automated in C78. [Definitions/example](sprints/sprint-3/README.md); independent acceptance/redeploy remain separate |
 | ENG-01 | Exact compatible runtime/package versions และ local PostgreSQL provisioning | Pinned Node22.23.4/npm10.9.9/PG17.11/Prisma7.10.1 install/migrate/build verified in CI; [versions](dependency-versions.md); final human setup handoff pending |
-| ENG-02 | Feature authors/reviewers, GitHub board/Issues, branch settings และ actual review findings | Actual Issues, authors, cross-reviews and staging merges verified in [Final chains](sprints/final/review-chains.md); branch-protection/board configuration is not inferred from approvals |
+| ENG-02 | Feature authors/reviewers, GitHub board/Issues, branch settings และ actual review findings | Actual Issues, authors, cross-reviews and staging merges verified in [Final chains](final/review-chains.md); branch-protection/board configuration is not inferred from approvals |
 | ENG-03 | GCP components/resource access/cost/configuration จาก Lab 5 guidance | Existing Cloud Run/Cloud SQL delivery design and historical D2 deployment retained; Final exact-source main/deploy/redeploy evidence PENDING #75 |
 
 ## 8. Sources and discrepancies
@@ -167,7 +167,7 @@ Sources: [G: group specification](references/group_work_specs_v1.md) §§5–8; 
 | R §2.2 FR-03/NFR-04/NFR-06 | Verification gaps: add AC/TEST-11–15 and UI mapping in traceability; these are designed verification, not executed results |
 | R §2.2 NFR-01 | Mapping omitted F-02/F-03/F-09; include them because protected-operation security applies to all affected features |
 | UI-03 vs UI-07 | Public metadata can be read by everyone; private owner-management response must deny non-owner before metadata/registrants/totals. Separate response boundaries |
-| Final Delivery handout page2 vs page4 | Supplied original checked: page2 says10 minutes, Part E/page4 maximum4 minutes. Plan at most4 minutes until clarified; actual video and permission still pending. [Full-PDF/video manifest](sprints/final/report-outline.md) |
+| Final Delivery handout page2 vs page4 | Supplied original checked: page2 says10 minutes, Part E/page4 maximum4 minutes. Plan at most4 minutes until clarified; actual video and permission still pending. [Full-PDF/video manifest](final/report-outline.md) |
 
 No source baseline requirement removed. No implementation/approval/test evidence is inferred from a planning table. Changes preserve IDs and get rationale/version; course-scope changes need instructor/TA agreement where required by G.
 
