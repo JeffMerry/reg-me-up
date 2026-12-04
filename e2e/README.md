@@ -56,4 +56,4 @@ Run `npx playwright test e2e/f-04.spec.ts` with `NODE_ENV=test`, `E2E_APP_DATABA
 ## F10 UI selections
 
 Build the client, then run `npx playwright test --config playwright.ui.config.ts`.
-These tests render production React/CSS in Chromium and mock API data; they require no database or HTTP server. They also run in the default browser suite after the CI build. Responsive synthetic captures are written to `docs/evidence/final-qa/f10-*.png`. Database-backed behavior remains covered by F04–F09 and integrated acceptance; run `npm run test:e2e:local` for that regression after changing owner navigation.
+These tests render production React/CSS in Chromium and mock API data; they require no database or HTTP server. They also run in the default browser suite after the CI build. Responsive synthetic captures are written to `docs/evidence/final/automated-qa/f10-*.png`. Database-backed behavior remains covered by F04–F09 and integrated acceptance; run `npm run test:e2e:local` for that regression after changing owner navigation.
