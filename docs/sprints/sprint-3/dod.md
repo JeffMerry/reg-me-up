@@ -1,6 +1,6 @@
 # Sprint 3 checkpoint Definition of Done
 
-Final reconciliation2Dec2026: PR77 has THN4 approval/staging merge8cf5322; PR78 has JeffMerry approval on ead682c/staging merge7d735ec and CI46893793650 passing93 unit/137 integration/112 browser plus build/Docker. Those implementation/review/CI/staging gates supersede dated pending entries below. Independent UAT and Final main/deploy/submission remain incomplete. Use the [current Product DoD](../final/product-dod.md), [verification](../final/verification.md) and [handoff](../final/handoff.md) for Final acceptance; checklists below retain historical checkpoint context.
+Final reconciliation2Dec2026: PR77 has THN4 approval/staging merge8cf5322; PR78 has JeffMerry approval on ead682c/staging merge7d735ec and CI46893793650 passing93 unit/137 integration/112 browser plus build/Docker. Those implementation/review/CI/staging gates supersede dated pending entries below. Independent UAT and Final main/deploy/submission remain incomplete. Use the [current Product DoD](../../final/product-dod.md), [verification](../../final/verification.md) and [handoff](../../final/handoff.md) for Final acceptance; checklists below retain historical checkpoint context.
 
 ## Final QA continuation — Issue #73
 
@@ -19,7 +19,7 @@ Final reconciliation2Dec2026: PR77 has THN4 approval/staging merge8cf5322; PR78 
 
 ## Final continuation — Issue #72, 1Dec2026
 
-Historical D2 gates below retain their checkpoint context; they do not establish Final completion. F08 contract0.1 approval is verified from PR #67. Final owner JeffMerry and peer reviewer THN4 follow the [Final plan](../final/plan.md).
+Historical D2 gates below retain their checkpoint context; they do not establish Final completion. F08 contract0.1 approval is verified from PR #67. Final owner JeffMerry and peer reviewer THN4 follow the [Final plan](../../final/plan.md).
 
 - [x] THN4 reviewed version0.2 before implementation in [review6128142964](https://github.com/JeffMerry/reg-me-up/pull/77#pullrequestreview-6128142964), confirming work may start; this COMMENTED review is not final feature approval.
 - [x] Actual domain RED/GREEN, API/DB privacy/snapshot/pagination/process checks and UI/browser results map to S3-F08-AC01–06 in [F08 local evidence](f-08-evidence.md). Human UAT and cloud checks remain separate.

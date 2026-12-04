@@ -1,6 +1,8 @@
 # RegMeUp — System-Level Software Design Specification
 
-Version0.9 — 2026-12-02 (Asia/Bangkok). F01-F10 are integrated through reviewed staging7d735ec, including implemented F08/report and F10/UI. **Section13 is the current integrated design; sections1-12 retain the Sprint1 baseline and dated design evolution.** Earlier statements that packages, tables or features are unimplemented apply to those historical checkpoints only. [Final package](sprints/final/README.md), [actual31-requirement matrix](sprints/final/traceability.md), [CI provenance](sprints/final/verification.md) and [Product DoD](sprints/final/product-dod.md) define current evidence and uncovered scope. [SRS](srs.md) remains the requirement authority. No Final main/deployment or independent UAT is claimed by this document candidate.
+Current status (3Dec2026): main614fc2d; release CI93/137/112, typecheck/build/Docker PASS; deployment PASS; manual UAT: 6/6 cases PASS (tested revision confirmation pending). [Latest records](final/README.md). Older dated checkpoints below retain their original versions.
+
+Version0.9 — 2026-12-02 (Asia/Bangkok). F01-F10 are integrated through reviewed staging7d735ec, including implemented F08/report and F10/UI. **Section13 is the current integrated design; sections1-12 retain the Sprint1 baseline and dated design evolution.** Earlier statements that packages, tables or features are unimplemented apply to those historical checkpoints only. [Final package](final/README.md), [actual 31-requirement matrix](final/traceability.md), [CI provenance](final/verification.md) and [Product DoD](final/product-dod.md) define current evidence and uncovered scope. [SRS](srs.md) remains the requirement authority. No Final main/deployment or independent UAT is claimed by this document candidate.
 
 ## 1. Architecture and stack
 
@@ -181,7 +183,7 @@ No code/package/schema/test/migration/container deployed or executed by this doc
 
 ## 9. Sprint 2 extension — confirmed policy, revised 26 November 2026
 
-The sections above preserve Sprint1 design/history; statements about unimplemented setup are historical, not a fresh inspection of main. Sprint2 starts from main `3c8b751a2646408f6fdc88209a0fef33d9030f1b`. Revision26Nov2026: policy/legacy **CONFIRMED** in [actual COMMENTED review](sprints/sprint-2/review-record.md), formal follow-up approval/merge pending; implementation NOT STARTED / acceptance NOT RUN. Shared schema owner Thanatip Nitinantakul (THN4), reviewer Kittithat Disthanakornkun (JeffMerry); shared lock/integration owner Kittithat, reviewer Thanatip; release evidence owner Thanatip, reviewer Kittithat.
+The sections above preserve Sprint1 design/history; statements about unimplemented setup are historical, not a fresh inspection of main. Sprint2 starts from main `3c8b751a2646408f6fdc88209a0fef33d9030f1b`. Revision 26Nov2026: policy/legacy **CONFIRMED** in [actual COMMENTED review](sprints/sprint-2/review-record.md), formal follow-up approval/merge pending; implementation NOT STARTED / acceptance NOT RUN. Shared schema owner Thanatip Nitinantakul (THN4), reviewer Kittithat Disthanakornkun (JeffMerry); shared lock/integration owner Kittithat, reviewer Thanatip; release evidence owner Thanatip, reviewer Kittithat.
 
 The complete [Sprint2 shared system design](sprints/sprint-2/system-design.md) specifies additive deadline/version/cancellation/assignment schema, endpoint and DTO contracts, access matrix, server-clock boundaries and migration/provisioning safeguards. [Policies](sprints/sprint-2/decisions.md) record confirmed rules/legacy policy separately from technical implementation choices requiring code/migration verification. The linked sections are part of this versioned design; include their full assessed content in the D2 PDF, not just links.
 
@@ -209,7 +211,7 @@ At feature candidate `0faf42a`, Attendance is implemented with UNIQUE registrati
 
 ## 13. Current integrated design — 2 December 2026
 
-This section consolidates the implemented system at staging `7d735ec`, reviewed runtime head `ead682c`. It supersedes historical pending setup/F08/Instructor-role-only-ACTIVE statements above. Verification applies to the named C78 test merge, not to an unperformed Final main deployment. Normative feature details and exact AC/STS are in the complete contracts listed in the [Final PDF manifest](sprints/final/report-outline.md).
+This section consolidates the implemented system at staging 7d735ec, reviewed runtime head ead682c. It supersedes historical pending setup/F08/Instructor-role-only-ACTIVE statements above. The CI results here apply to the named C78 test merge; the subsequent Final main CI and deployment are recorded in [Final verification](final/verification.md). Normative feature details and exact AC/STS are in the complete contracts listed in the [Final PDF manifest](final/report-outline.md).
 
 ### Architecture and persistence
 
@@ -278,10 +280,10 @@ API times are UTC ISO milliseconds; UI shows Asia/Bangkok. Attendance is a subse
 
 ### UI lifecycle and accessibility
 
-F10 keeps all existing owner destinations in a native top-layer Manage popover with keyboard opening/Arrow/Home/End/Tab, Escape focus return, outside dismissal and viewport positioning. My Events uses a desktop table at1280px and cards below; registration cards retain full UUIDs and meaningful Active/Cancelled text. Shared fields/focus/reduced-motion rules are CSS, not authorization. Registration detail updates its mounted list row on read so a list loading transition cannot remove the dialog's return target. Role/ownership remain enforced by API even when links are hidden.
+F10 keeps all existing owner destinations in a native top-layer Manage popover with keyboard opening/Arrow/Home/End/Tab, Escape focus return, outside dismissal and viewport positioning. My Events uses a desktop table at 1280px and cards below; registration cards retain full UUIDs and meaningful Active/Cancelled text. Shared fields/focus/reduced-motion rules are CSS, not authorization. Registration detail updates its mounted list row on read so a list loading transition cannot remove the dialog's return target. Role/ownership remain enforced by API even when links are hidden.
 
 Automated320/390/1440px and interaction checks pass in C78, including9 mocked-API/built-UI F10 cases and3 real-DB Final journeys. Mocked fixtures are not persistence evidence. Human screen-reader/keyboard UAT is unperformed; do not claim full accessibility acceptance.
 
 ### Configuration, release and acceptance
 
-Runtime env names, guarded synthetic setup, Docker/test/migration and pipeline steps are consolidated in [Final reproduction](sprints/final/setup-and-release.md). Main push deployment invokes required CI before build/deploy, records immutable image and migration outcome, and uses Cloud SQL external storage. Final main/tag/run/image/Cloud Run revision, actual post-deploy role/domain checks and before/after redeploy records must be entered by #75 in [handoff](sprints/final/handoff.md). A green PR CI or health endpoint cannot fill those fields. This #74 revision changes documents only and needs THN4 peer review.
+Runtime env names, guarded synthetic setup, Docker/test/migration and pipeline steps are consolidated in [Final reproduction](final/setup-and-release.md). Main push deployment invokes required CI before build/deploy, records immutable image and migration outcome, and uses Cloud SQL external storage. Final main/tag/run/image/Cloud Run revision, actual post-deploy role/domain checks and before/after redeploy records must be entered by #75 in [handoff](final/handoff.md). A green PR CI or health endpoint cannot fill those fields. This #74 revision changes documents only and needs THN4 peer review.
